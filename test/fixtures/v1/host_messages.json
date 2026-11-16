@@ -1233,5 +1233,14 @@
       }
     ],
     "world": []
+  },
+  "manager_notice": {
+    "v": 1,
+    "type": "manager_notice",
+    "account": "a-5d21"
+  },
+  "manager_notice_none": {
+    "v": 1,
+    "type": "manager_notice"
   }
 }

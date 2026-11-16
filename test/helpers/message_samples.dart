@@ -320,6 +320,9 @@ final sampleHostMessages = <String, HostMessage>{
       RosterWeapon(weapon: 'anti_tank', price: 100),
     ],
   ),
+  // Who manages the HQ of the section's team, and nobody yet.
+  'manager_notice': const ManagerNotice(accountId: 'a-5d21'),
+  'manager_notice_none': const ManagerNotice(),
   // The sizes of stack/03's traffic estimate.
   'tick_weather_changed': const TickUpdate(
     at: Duration(hours: 5, seconds: 4, milliseconds: 200),
