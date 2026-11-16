@@ -161,6 +161,25 @@ void main() {
     });
   });
 
+  group('the manager notice', () {
+    test('HQ-05 names the manager of the team, or none, in both encodings', () {
+      for (final name in ['manager_notice', 'manager_notice_none']) {
+        final notice = sampleHostMessages[name]! as ManagerNotice;
+
+        expect(viaBinary(notice), equals(notice));
+        expect(
+          json.decodeHostMessage(json.encodeHostMessage(notice)),
+          equals(notice),
+        );
+      }
+      expect(jsonOf(sampleHostMessages['manager_notice']!), {
+        'v': 1,
+        'type': 'manager_notice',
+        'account': 'a-5d21',
+      });
+    });
+  });
+
   group('the roster', () {
     late Roster roster;
 
