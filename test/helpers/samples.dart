@@ -290,6 +290,9 @@ final sampleEvents = <String, BattleEvent>{
     team: 'red',
     accountId: 'a-6531d2f0b8c4',
   ),
+  'battle_start_time': BattleStartTime(
+    startedAt: DateTime.utc(2026, 11, 29, 21, 4, 31, 250),
+  ),
   'battle_started': const BattleStarted(
     battleId: 'b-2026-11-war-1',
     mapId: 'valley',

@@ -408,5 +408,10 @@
         "unit_type": "soldier"
       }
     ]
+  },
+  "battle_start_time": {
+    "v": 1,
+    "type": "battle_start_time",
+    "started_at_us": 1795986271250000
   }
 }

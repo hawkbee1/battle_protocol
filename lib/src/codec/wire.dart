@@ -101,6 +101,7 @@ enum _EventTag {
   objectDestroyed,
   craterDug,
   sectionJoined,
+  battleStartTime,
 }
 
 /// Writes a log entry.
@@ -731,6 +732,10 @@ void writeEvent(FieldWriter w, BattleEvent event) {
         ..text('account', accountId)
         ..text('team', team)
         ..items('units', units, _writeJoinedUnit);
+    case BattleStartTime(:final startedAt):
+      w
+        ..choice('type', _EventTag.battleStartTime)
+        ..integer('started_at_us', startedAt.toUtc().microsecondsSinceEpoch);
   }
 }
 
@@ -948,6 +953,12 @@ BattleEvent readEvent(FieldReader r) {
       accountId: r.text('account'),
       team: r.text('team'),
       units: r.items('units', _readJoinedUnit),
+    ),
+    _EventTag.battleStartTime => BattleStartTime(
+      startedAt: DateTime.fromMicrosecondsSinceEpoch(
+        r.integer('started_at_us'),
+        isUtc: true,
+      ),
     ),
   };
 }

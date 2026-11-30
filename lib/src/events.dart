@@ -980,6 +980,22 @@ final class BattleStarted extends BattleEvent {
   List<Object?> get props => [battleId, mapId, seed];
 }
 
+/// {@template battle_start_time}
+/// The wall time, in UTC, at which the battle started: its battle time
+/// zero. The start entry of the log carries it, so that players read their
+/// battle log in dates and times (decision 83).
+/// {@endtemplate}
+final class BattleStartTime extends BattleEvent {
+  /// {@macro battle_start_time}
+  const new({required this.startedAt});
+
+  /// When the battle started, in UTC.
+  final DateTime startedAt;
+
+  @override
+  List<Object?> get props => [startedAt];
+}
+
 /// How a battle is won.
 enum WinKind {
   /// Only the winner's HQ remains (HQ-45).
