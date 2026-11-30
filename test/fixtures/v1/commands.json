@@ -59,7 +59,7 @@
     "sent_at_us": 3602000125,
     "order": {
       "type": "fire_at_position",
-      "unit": "u-artillery-2",
+      "unit": "u-mortar-2",
       "target": [
         4000.0,
         -12.25,
@@ -112,7 +112,7 @@
     "sent_at_us": 3605000125,
     "order": {
       "type": "unload_weapon",
-      "unit": "u-artillery-2"
+      "unit": "u-mortar-2"
     }
   },
   "swap_weapon": {

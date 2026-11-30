@@ -327,7 +327,7 @@ final sampleHostMessages = <String, HostMessage>{
         unitType: 'test_unit',
         category: 'soldier',
         price: 0,
-        weapons: ['rifle', 'machine_gun', 'anti_tank', 'artillery'],
+        weapons: ['rifle', 'machine_gun', 'anti_tank', 'mortar'],
       ),
     ],
     weapons: [

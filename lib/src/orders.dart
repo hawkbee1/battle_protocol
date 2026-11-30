@@ -105,7 +105,7 @@ final class Reload extends UnitOrder {
 }
 
 /// {@template unload_weapon}
-/// [unitId] unloads its weapon, for example artillery before it moves
+/// [unitId] unloads its weapon, for example a mortar before it moves
 /// (COMBAT-05).
 /// {@endtemplate}
 final class UnloadWeapon extends UnitOrder {

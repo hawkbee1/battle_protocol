@@ -30,9 +30,9 @@
   "attacked": {
     "v": 1,
     "type": "attacked",
-    "attacker": "u-artillery-2",
+    "attacker": "u-mortar-2",
     "section": "s-1c9e",
-    "weapon": "artillery",
+    "weapon": "mortar",
     "hit": false,
     "impacts": [
       {

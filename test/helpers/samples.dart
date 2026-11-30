@@ -15,7 +15,7 @@ final sampleOrders = <String, Order>{
   ),
   'fire': const Fire(unitId: 'u-rifle-1', targetId: 'u-tank-3'),
   'fire_at_position': FireAtPosition(
-    unitId: 'u-artillery-2',
+    unitId: 'u-mortar-2',
     target: Position.metres(4000, -12.25, 0),
   ),
   'fire_aimed': FireAimed(
@@ -24,7 +24,7 @@ final sampleOrders = <String, Order>{
     fireTime: const Duration(hours: 30, milliseconds: 250, microseconds: 7),
   ),
   'reload': const Reload(unitId: 'u-rifle-1'),
-  'unload_weapon': const UnloadWeapon(unitId: 'u-artillery-2'),
+  'unload_weapon': const UnloadWeapon(unitId: 'u-mortar-2'),
   'swap_weapon': const SwapWeapon(unitId: 'u-soldier-4', weapon: 'anti_air'),
   'pick_up_weapon': const PickUpWeapon(
     unitId: 'u-soldier-4',
@@ -113,9 +113,9 @@ final sampleEvents = <String, BattleEvent>{
     at: Position.metres(5003.4, 221, 31),
   ),
   'attacked': const Attacked(
-    attackerId: 'u-artillery-2',
+    attackerId: 'u-mortar-2',
     sectionId: 's-1c9e',
-    weapon: 'artillery',
+    weapon: 'mortar',
     hit: false,
     impacts: [
       Impact(
