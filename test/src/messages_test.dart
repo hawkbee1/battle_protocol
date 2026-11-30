@@ -97,8 +97,8 @@ void main() {
       );
     });
 
-    test('COMBAT-06 an own unit carries its orders that wait for AP or its '
-        'weapon, with when each runs', () {
+    test('Q-CBT-41 an own unit carries its orders that wait for its weapon, '
+        'with when each runs', () {
       final units = (viaBinary(view) as SectionView).units;
       final waiting = units.expand((unit) => unit.private?.waiting ?? []);
 

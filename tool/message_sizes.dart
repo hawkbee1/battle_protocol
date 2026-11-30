@@ -40,6 +40,11 @@ void main() {
     ),
     ('command accepted', size('command_accepted')),
     ('roster, 3 unit types and 3 weapons', size('roster')),
+    (
+      "tick, a shot refused for the unit's AP",
+      size('tick_shot_refused_not_enough_ap'),
+    ),
+    ('tick, a shot waiting for its weapon', size('tick_shot_waits_for_weapon')),
   ]) {
     print('$name: $bytes bytes');
   }
