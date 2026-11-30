@@ -10,8 +10,10 @@ part 'wire_messages.dart';
 
 // The fields of every message, in order, written and read once for both
 // encodings. The order of the fields and of the tags below is version 1 of
-// the format: a new order or event is added at the end of its tags; any
-// other change breaks the committed samples and needs a new version.
+// the format: a new order or event is added at the end of its tags. A new
+// field of a host message's value is added after the others, and its
+// committed samples are written again: the host and its clients deploy
+// together. Any other change needs a new version.
 
 /// The `type` of an order: its index is its binary tag, its snake-case
 /// name its JSON type.

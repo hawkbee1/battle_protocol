@@ -270,7 +270,12 @@ void _writeWaitingOrder(FieldWriter w, WaitingOrder waiting) => w
 
 WaitingOrder _readWaitingOrder(FieldReader r) => WaitingOrder(
   seq: r.integer('seq'),
-  order: r.item('order', readOrder) as UnitOrder,
+  order: switch (r.item('order', readOrder)) {
+    final UnitOrder order => order,
+    final order => throw ProtocolException(
+      'waiting order: ${order.runtimeType} is not a unit order',
+    ),
+  },
   until: r.time('until_us'),
 );
 

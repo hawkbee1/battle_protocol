@@ -26,6 +26,54 @@ void main() {
   String event(Map<String, Object?> fields) => jsonEncode({'v': 1, ...fields});
 
   group('JsonProtocolCodec reads', () {
+    test('COMBAT-06 no waiting order that is not a unit order', () {
+      final unit = jsonDecode(
+        codec.encodeHostMessage(
+          const TickUpdate(
+            at: Duration.zero,
+            ownUnits: [
+              UnitView(
+                unitId: 'u',
+                unitType: 'soldier',
+                sectionId: 's',
+                team: 't',
+                hp: 1,
+                maxHp: 1,
+                private: UnitPrivate(
+                  place: UnitPlace.stored,
+                  ap: ApView(value: 0, at: Duration.zero, perHour: 1, max: 1),
+                  sightRangeM: 1,
+                  morale: 1,
+                  rounds: 0,
+                  xpEarned: 0,
+                  xpUnspent: 0,
+                  waiting: [
+                    WaitingOrder(
+                      seq: 1,
+                      order: Reload(unitId: 'u'),
+                      until: Duration.zero,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ) as Map<String, Object?>;
+      final waiting =
+          ((((unit['own_units']! as List).single as Map)['private']!
+                          as Map)['waiting']!
+                      as List)
+                  .single
+              as Map;
+      waiting['order'] = {'type': 'buy_unit', 'unit_type': 'soldier'};
+
+      expect(
+        () => codec.decodeHostMessage(jsonEncode(unit)),
+        _refused('BuyUnit is not a unit order'),
+      );
+    });
+
     test('a command as an AI agent sends it, without seq or origin', () {
       expect(
         codec.decodeCommand(command({'type': 'store', 'unit': 'u'})),
