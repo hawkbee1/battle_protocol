@@ -382,6 +382,21 @@ final sampleHostMessages = <String, HostMessage>{
       ),
     ],
   ),
+  // COMBAT-06, decision 245, Q-CBT-41: a shot beyond the unit's AP is
+  // refused; one that waits for its weapon is delayed.
+  'tick_shot_refused_not_enough_ap': const TickUpdate(
+    at: Duration(hours: 5, seconds: 5, milliseconds: 200),
+    events: [OrderRefused(seq: 7312, reason: 'not_enough_ap')],
+  ),
+  'tick_shot_waits_for_weapon': const TickUpdate(
+    at: Duration(hours: 5, seconds: 5, milliseconds: 400),
+    events: [
+      OrderDelayed(
+        seq: 7313,
+        until: Duration(hours: 5, seconds: 7, milliseconds: 400),
+      ),
+    ],
+  ),
   'section_view_16_units': SectionView(
     weather: 'rain',
     at: const Duration(hours: 5, seconds: 3),

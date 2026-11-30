@@ -1281,5 +1281,49 @@
       }
     ],
     "world": []
+  },
+  "tick_shot_refused_not_enough_ap": {
+    "v": 1,
+    "type": "tick_update",
+    "at_us": 18005200000,
+    "moved": [],
+    "appeared": [],
+    "gone": [],
+    "events": [
+      {
+        "type": "order_refused",
+        "seq": 7312,
+        "reason": "not_enough_ap"
+      }
+    ],
+    "bursts": [],
+    "unseen_hits": [],
+    "fired": [],
+    "own_units": [],
+    "hqs": [],
+    "hqs_gone": [],
+    "relics": []
+  },
+  "tick_shot_waits_for_weapon": {
+    "v": 1,
+    "type": "tick_update",
+    "at_us": 18005400000,
+    "moved": [],
+    "appeared": [],
+    "gone": [],
+    "events": [
+      {
+        "type": "order_delayed",
+        "seq": 7313,
+        "until_us": 18007400000
+      }
+    ],
+    "bursts": [],
+    "unseen_hits": [],
+    "fired": [],
+    "own_units": [],
+    "hqs": [],
+    "hqs_gone": [],
+    "relics": []
   }
 }

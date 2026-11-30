@@ -584,8 +584,9 @@ final class UnitPrivate extends Equatable {
   /// The battle time its observation ends, while it observes (UNIT-34).
   final Duration? observingUntil;
 
-  /// Its accepted orders that wait for AP or its weapon (COMBAT-06), in the
-  /// order they run.
+  /// Its accepted orders that wait for its weapon (rate of fire, reload),
+  /// in the order they run. No order waits for AP: one beyond the unit's AP
+  /// is refused (COMBAT-06, decision 245, Q-CBT-41).
   final List<WaitingOrder> waiting;
 
   @override
@@ -606,9 +607,9 @@ final class UnitPrivate extends Equatable {
 }
 
 /// {@template waiting_order}
-/// An accepted [order], number [seq], that waits for its unit's AP or
-/// weapon: the host checks it again and carries it out at [until]
-/// (COMBAT-06).
+/// An accepted [order], number [seq], that waits for its unit's weapon
+/// (rate of fire, reload): the host checks it again and carries it out at
+/// [until] (Q-CBT-41). No order waits for AP (COMBAT-06, decision 245).
 /// {@endtemplate}
 final class WaitingOrder extends Equatable {
   /// {@macro waiting_order}

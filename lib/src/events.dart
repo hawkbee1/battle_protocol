@@ -13,7 +13,8 @@ sealed class BattleEvent extends Equatable {
 
 /// {@template order_refused}
 /// The order [seq] was refused for [reason] and changed nothing. [reason]
-/// is the host's refusal code, for example `not_enough_ap`.
+/// is the host's refusal code, for example `not_enough_ap` for an order that
+/// costs more AP than the unit has (COMBAT-06).
 /// {@endtemplate}
 final class OrderRefused extends BattleEvent {
   /// {@macro order_refused}
@@ -30,8 +31,9 @@ final class OrderRefused extends BattleEvent {
 }
 
 /// {@template order_delayed}
-/// The order [seq] waits for AP until [until] (COMBAT-06); the host checks
-/// it again then, and its outcome comes in a later entry.
+/// The order [seq] waits for its weapon (rate of fire, reload) until
+/// [until], never for AP (Q-CBT-41, decision 245); the host checks it again
+/// then, and its outcome comes in a later entry.
 /// {@endtemplate}
 final class OrderDelayed extends BattleEvent {
   /// {@macro order_delayed}
