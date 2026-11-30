@@ -84,7 +84,8 @@
           "morale": 0.8,
           "rounds": 9,
           "xp_earned": 121.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -107,7 +108,8 @@
           "morale": 1.0,
           "rounds": 0,
           "xp_earned": 0.0,
-          "xp_unspent": 0.0
+          "xp_unspent": 0.0,
+          "waiting": []
         }
       },
       {
@@ -140,7 +142,18 @@
           "transport": "u-jeep-7",
           "moving_until_us": 18040000000,
           "busy_until_us": 18006000000,
-          "observing_until_us": 19800000000
+          "observing_until_us": 19800000000,
+          "waiting": [
+            {
+              "seq": 412,
+              "order": {
+                "type": "fire",
+                "unit": "u-rifle-4",
+                "target": "u-tank-2"
+              },
+              "until_us": 18012000000
+            }
+          ]
         }
       },
       {
@@ -203,7 +216,11 @@
           3000.0,
           23500.0,
           9.0
-        ]
+        ],
+        "capture": {
+          "ap": 25.0,
+          "pot_ap": 50.0
+        }
       }
     ],
     "hold": {
@@ -370,7 +387,8 @@
           "morale": 0.8,
           "rounds": 9,
           "xp_earned": 121.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       }
     ],
@@ -407,7 +425,12 @@
           23500.0,
           9.0
         ],
-        "owner": "team-blue"
+        "owner": "team-blue",
+        "capture": {
+          "ap": 50.0,
+          "pot_ap": 50.0,
+          "captured_at_us": 20400000000
+        }
       }
     ]
   },
@@ -468,6 +491,15 @@
         "price": 100
       }
     ]
+  },
+  "manager_notice": {
+    "v": 1,
+    "type": "manager_notice",
+    "account": "a-5d21"
+  },
+  "manager_notice_none": {
+    "v": 1,
+    "type": "manager_notice"
   },
   "tick_weather_changed": {
     "v": 1,
@@ -705,7 +737,8 @@
           "morale": 0.8,
           "rounds": 10,
           "xp_earned": 120.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -734,7 +767,8 @@
           "morale": 0.8,
           "rounds": 9,
           "xp_earned": 121.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -763,7 +797,8 @@
           "morale": 0.8,
           "rounds": 8,
           "xp_earned": 122.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -792,7 +827,8 @@
           "morale": 0.8,
           "rounds": 7,
           "xp_earned": 123.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -821,7 +857,8 @@
           "morale": 0.8,
           "rounds": 6,
           "xp_earned": 124.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -850,7 +887,8 @@
           "morale": 0.8,
           "rounds": 5,
           "xp_earned": 125.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -879,7 +917,8 @@
           "morale": 0.8,
           "rounds": 4,
           "xp_earned": 126.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -908,7 +947,8 @@
           "morale": 0.8,
           "rounds": 3,
           "xp_earned": 127.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -937,7 +977,8 @@
           "morale": 0.8,
           "rounds": 2,
           "xp_earned": 128.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -966,7 +1007,8 @@
           "morale": 0.8,
           "rounds": 1,
           "xp_earned": 129.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -995,7 +1037,8 @@
           "morale": 0.8,
           "rounds": 10,
           "xp_earned": 130.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -1024,7 +1067,8 @@
           "morale": 0.8,
           "rounds": 9,
           "xp_earned": 131.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -1053,7 +1097,8 @@
           "morale": 0.8,
           "rounds": 8,
           "xp_earned": 132.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -1082,7 +1127,8 @@
           "morale": 0.8,
           "rounds": 7,
           "xp_earned": 133.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -1111,7 +1157,8 @@
           "morale": 0.8,
           "rounds": 6,
           "xp_earned": 134.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       },
       {
@@ -1140,7 +1187,8 @@
           "morale": 0.8,
           "rounds": 5,
           "xp_earned": 135.5,
-          "xp_unspent": 20.0
+          "xp_unspent": 20.0,
+          "waiting": []
         }
       }
     ],
@@ -1233,14 +1281,5 @@
       }
     ],
     "world": []
-  },
-  "manager_notice": {
-    "v": 1,
-    "type": "manager_notice",
-    "account": "a-5d21"
-  },
-  "manager_notice_none": {
-    "v": 1,
-    "type": "manager_notice"
   }
 }

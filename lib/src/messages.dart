@@ -1,5 +1,6 @@
 import 'package:battle_protocol/src/command.dart';
 import 'package:battle_protocol/src/events.dart';
+import 'package:battle_protocol/src/orders.dart';
 import 'package:battle_protocol/src/values.dart';
 import 'package:equatable/equatable.dart';
 
@@ -544,6 +545,7 @@ final class UnitPrivate extends Equatable {
     this.movingUntil,
     this.busyUntil,
     this.observingUntil,
+    this.waiting = const [],
   });
 
   /// Where it is.
@@ -582,6 +584,10 @@ final class UnitPrivate extends Equatable {
   /// The battle time its observation ends, while it observes (UNIT-34).
   final Duration? observingUntil;
 
+  /// Its accepted orders that wait for AP or its weapon (COMBAT-06), in the
+  /// order they run.
+  final List<WaitingOrder> waiting;
+
   @override
   List<Object?> get props => [
     place,
@@ -595,7 +601,30 @@ final class UnitPrivate extends Equatable {
     movingUntil,
     busyUntil,
     observingUntil,
+    waiting,
   ];
+}
+
+/// {@template waiting_order}
+/// An accepted [order], number [seq], that waits for its unit's AP or
+/// weapon: the host checks it again and carries it out at [until]
+/// (COMBAT-06).
+/// {@endtemplate}
+final class WaitingOrder extends Equatable {
+  /// {@macro waiting_order}
+  const new({required this.seq, required this.order, required this.until});
+
+  /// The order's sequence number.
+  final int seq;
+
+  /// The order.
+  final UnitOrder order;
+
+  /// The battle time it runs.
+  final Duration until;
+
+  @override
+  List<Object?> get props => [seq, order, until];
 }
 
 /// {@template unit_view}
@@ -824,11 +853,17 @@ final class HqView extends Equatable {
 
 /// {@template relic_view}
 /// A relic, its position and its [owner] team, null before its first
-/// capture: every section knows them (MAP-49).
+/// capture: every section knows them (MAP-49). A section of the team
+/// capturing it also knows its [capture].
 /// {@endtemplate}
 final class RelicView extends Equatable {
   /// {@macro relic_view}
-  const new({required this.relicId, required this.position, this.owner});
+  const new({
+    required this.relicId,
+    required this.position,
+    this.owner,
+    this.capture,
+  });
 
   /// The relic.
   final String relicId;
@@ -839,8 +874,34 @@ final class RelicView extends Equatable {
   /// Its owner team.
   final String? owner;
 
+  /// The capture under way by the section's team; null when none is, or
+  /// another team's (Q-REL-17, assumed).
+  final CaptureView? capture;
+
   @override
-  List<Object?> get props => [relicId, position, owner];
+  List<Object?> get props => [relicId, position, owner, capture];
+}
+
+/// {@template capture_view}
+/// A team's capture pot on a relic (RELIC-05): [ap] of [potAp] put in, and,
+/// once it is full, the battle time [capturedAt] the relic becomes the
+/// team's unless an enemy enters the radius first (RELIC-08).
+/// {@endtemplate}
+final class CaptureView extends Equatable {
+  /// {@macro capture_view}
+  const new({required this.ap, required this.potAp, this.capturedAt});
+
+  /// The AP in the pot.
+  final double ap;
+
+  /// The AP that fill it.
+  final double potAp;
+
+  /// When the capture ends, once the pot is full.
+  final Duration? capturedAt;
+
+  @override
+  List<Object?> get props => [ap, potAp, capturedAt];
 }
 
 /// {@template hold_view}

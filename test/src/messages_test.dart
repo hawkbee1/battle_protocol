@@ -96,6 +96,37 @@ void main() {
         equals(units.where((unit) => unit.private != null).length),
       );
     });
+
+    test('COMBAT-06 an own unit carries its orders that wait for AP or its '
+        'weapon, with when each runs', () {
+      final units = (viaBinary(view) as SectionView).units;
+      final waiting = units.expand((unit) => unit.private?.waiting ?? []);
+
+      expect(
+        waiting,
+        equals([
+          const WaitingOrder(
+            seq: 412,
+            order: Fire(unitId: 'u-rifle-4', targetId: 'u-tank-2'),
+            until: Duration(hours: 5, seconds: 12),
+          ),
+        ]),
+      );
+      expect(units.first.private!.waiting, isEmpty);
+    });
+
+    test('RELIC-05 Q-REL-17 a relic carries the capture pot of the '
+        "section's team, filling or full", () {
+      final relics = (viaBinary(view) as SectionView).relics;
+      final update = viaBinary(sampleHostMessages['tick_update']!);
+
+      expect(relics.first.capture, isNull);
+      expect(relics.last.capture, equals(const CaptureView(ap: 25, potAp: 50)));
+      expect(
+        (update as TickUpdate).relics.single.capture!.capturedAt,
+        equals(const Duration(hours: 5, minutes: 40)),
+      );
+    });
   });
 
   group('the update of a tick', () {

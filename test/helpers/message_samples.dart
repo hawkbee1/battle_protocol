@@ -150,6 +150,13 @@ final sampleHostMessages = <String, HostMessage>{
           movingUntil: Duration(hours: 5, seconds: 40),
           busyUntil: Duration(hours: 5, seconds: 6),
           observingUntil: Duration(hours: 5, minutes: 30),
+          waiting: [
+            WaitingOrder(
+              seq: 412,
+              order: Fire(unitId: 'u-rifle-4', targetId: 'u-tank-2'),
+              until: Duration(hours: 5, seconds: 12),
+            ),
+          ],
         ),
       ),
       UnitView(
@@ -185,7 +192,11 @@ final sampleHostMessages = <String, HostMessage>{
         position: Position.metres(4750, 18300, 22),
         owner: 'team-red',
       ),
-      RelicView(relicId: 'relic-4', position: Position.metres(3000, 23500, 9)),
+      RelicView(
+        relicId: 'relic-4',
+        position: Position.metres(3000, 23500, 9),
+        capture: const CaptureView(ap: 25, potAp: 50),
+      ),
     ],
     hold: const HoldView(
       team: 'team-red',
@@ -287,6 +298,11 @@ final sampleHostMessages = <String, HostMessage>{
         relicId: 'relic-4',
         position: Position.metres(3010, 23500, 9),
         owner: 'team-blue',
+        capture: const CaptureView(
+          ap: 50,
+          potAp: 50,
+          capturedAt: Duration(hours: 5, minutes: 40),
+        ),
       ),
     ],
   ),

@@ -260,7 +260,19 @@ void _writeUnitPrivate(FieldWriter w, UnitPrivate unit) => w
   ..maybe('transport', unit.transportId, _writeOptionalText)
   ..maybe('moving_until_us', unit.movingUntil, _writeTime)
   ..maybe('busy_until_us', unit.busyUntil, _writeTime)
-  ..maybe('observing_until_us', unit.observingUntil, _writeTime);
+  ..maybe('observing_until_us', unit.observingUntil, _writeTime)
+  ..items('waiting', unit.waiting, _writeWaitingOrder);
+
+void _writeWaitingOrder(FieldWriter w, WaitingOrder waiting) => w
+  ..integer('seq', waiting.seq)
+  ..item('order', waiting.order, writeOrder)
+  ..time('until_us', waiting.until);
+
+WaitingOrder _readWaitingOrder(FieldReader r) => WaitingOrder(
+  seq: r.integer('seq'),
+  order: r.item('order', readOrder) as UnitOrder,
+  until: r.time('until_us'),
+);
 
 UnitPrivate _readUnitPrivate(FieldReader r) => UnitPrivate(
   place: r.choice('place', UnitPlace.values),
@@ -274,6 +286,7 @@ UnitPrivate _readUnitPrivate(FieldReader r) => UnitPrivate(
   movingUntil: r.maybe('moving_until_us', _readTime),
   busyUntil: r.maybe('busy_until_us', _readTime),
   observingUntil: r.maybe('observing_until_us', _readTime),
+  waiting: r.items('waiting', _readWaitingOrder),
 );
 
 void _writeUnitView(FieldWriter w, UnitView unit) => w
@@ -373,12 +386,25 @@ HqView _readHqView(FieldReader r) => HqView(
 void _writeRelicView(FieldWriter w, RelicView relic) => w
   ..text('relic', relic.relicId)
   ..position('position', relic.position)
-  ..maybe('owner', relic.owner, _writeOptionalText);
+  ..maybe('owner', relic.owner, _writeOptionalText)
+  ..maybe('capture', relic.capture, (w, k, v) => w.item(k, v, _writeCapture));
 
 RelicView _readRelicView(FieldReader r) => RelicView(
   relicId: r.text('relic'),
   position: r.position('position'),
   owner: r.maybe('owner', _readOptionalText),
+  capture: r.maybe('capture', (r, k) => r.item(k, _readCapture)),
+);
+
+void _writeCapture(FieldWriter w, CaptureView capture) => w
+  ..number('ap', capture.ap)
+  ..number('pot_ap', capture.potAp)
+  ..maybe('captured_at_us', capture.capturedAt, _writeTime);
+
+CaptureView _readCapture(FieldReader r) => CaptureView(
+  ap: r.number('ap'),
+  potAp: r.number('pot_ap'),
+  capturedAt: r.maybe('captured_at_us', _readTime),
 );
 
 void _writeHoldView(FieldWriter w, HoldView hold) => w
