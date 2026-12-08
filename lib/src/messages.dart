@@ -542,7 +542,6 @@ final class UnitPrivate extends Equatable {
     required this.xpEarned,
     required this.xpUnspent,
     this.transportId,
-    this.movingUntil,
     this.busyUntil,
     this.observingUntil,
     this.waiting = const [],
@@ -575,9 +574,6 @@ final class UnitPrivate extends Equatable {
   /// Its transport, while carried.
   final String? transportId;
 
-  /// The battle time its move ends, while it moves.
-  final Duration? movingUntil;
-
   /// The battle time its reload, unload or swap ends, while one goes on.
   final Duration? busyUntil;
 
@@ -599,7 +595,6 @@ final class UnitPrivate extends Equatable {
     xpEarned,
     xpUnspent,
     transportId,
-    movingUntil,
     busyUntil,
     observingUntil,
     waiting,
@@ -643,6 +638,7 @@ final class UnitView extends Equatable {
     required this.hp,
     required this.maxHp,
     this.position,
+    this.movingUntil,
     this.flying = false,
     this.weapon,
     this.private,
@@ -670,6 +666,11 @@ final class UnitView extends Equatable {
   /// Where it stands, on the field.
   final Position? position;
 
+  /// The battle time its move ends, while it moves: it stands at its
+  /// destination from the start of its move, and every section that sees it
+  /// shows it getting there at that time (decision 236).
+  final Duration? movingUntil;
+
   /// Whether it flies.
   final bool flying;
 
@@ -688,6 +689,7 @@ final class UnitView extends Equatable {
     hp,
     maxHp,
     position,
+    movingUntil,
     flying,
     weapon,
     private,
@@ -696,11 +698,12 @@ final class UnitView extends Equatable {
 
 /// {@template unit_position}
 /// Where the unit [unitId] moved to (stack decision 3, decision 236),
-/// quantised to the centimetre as [Position] is.
+/// quantised to the centimetre as [Position] is, and the battle time
+/// [movingUntil] it gets there while it moves.
 /// {@endtemplate}
 final class UnitPosition extends Equatable {
   /// {@macro unit_position}
-  const new(this.unitId, this.position);
+  const new(this.unitId, this.position, {this.movingUntil});
 
   /// The unit.
   final String unitId;
@@ -708,8 +711,11 @@ final class UnitPosition extends Equatable {
   /// Its position.
   final Position position;
 
+  /// The battle time its move ends; null when it is there already.
+  final Duration? movingUntil;
+
   @override
-  List<Object?> get props => [unitId, position];
+  List<Object?> get props => [unitId, position, movingUntil];
 }
 
 /// {@template burst}

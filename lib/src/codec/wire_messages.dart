@@ -258,7 +258,6 @@ void _writeUnitPrivate(FieldWriter w, UnitPrivate unit) => w
   ..number('xp_earned', unit.xpEarned)
   ..number('xp_unspent', unit.xpUnspent)
   ..maybe('transport', unit.transportId, _writeOptionalText)
-  ..maybe('moving_until_us', unit.movingUntil, _writeTime)
   ..maybe('busy_until_us', unit.busyUntil, _writeTime)
   ..maybe('observing_until_us', unit.observingUntil, _writeTime)
   ..items('waiting', unit.waiting, _writeWaitingOrder);
@@ -288,7 +287,6 @@ UnitPrivate _readUnitPrivate(FieldReader r) => UnitPrivate(
   xpEarned: r.number('xp_earned'),
   xpUnspent: r.number('xp_unspent'),
   transportId: r.maybe('transport', _readOptionalText),
-  movingUntil: r.maybe('moving_until_us', _readTime),
   busyUntil: r.maybe('busy_until_us', _readTime),
   observingUntil: r.maybe('observing_until_us', _readTime),
   waiting: r.items('waiting', _readWaitingOrder),
@@ -302,6 +300,7 @@ void _writeUnitView(FieldWriter w, UnitView unit) => w
   ..number('hp', unit.hp)
   ..number('max_hp', unit.maxHp)
   ..maybe('position', unit.position, (w, k, v) => w.position(k, v))
+  ..maybe('moving_until_us', unit.movingUntil, _writeTime)
   ..flag('flying', value: unit.flying)
   ..maybe('weapon', unit.weapon, _writeOptionalText)
   ..maybe(
@@ -318,6 +317,7 @@ UnitView _readUnitView(FieldReader r) => UnitView(
   hp: r.number('hp'),
   maxHp: r.number('max_hp'),
   position: r.maybe('position', (r, k) => r.position(k)),
+  movingUntil: r.maybe('moving_until_us', _readTime),
   flying: r.flag('flying'),
   weapon: r.maybe('weapon', _readOptionalText),
   private: r.maybe('private', (r, k) => r.item(k, _readUnitPrivate)),
@@ -325,10 +325,14 @@ UnitView _readUnitView(FieldReader r) => UnitView(
 
 void _writeUnitPosition(FieldWriter w, UnitPosition moved) => w
   ..text('unit', moved.unitId)
-  ..position('at', moved.position);
+  ..position('at', moved.position)
+  ..maybe('moving_until_us', moved.movingUntil, _writeTime);
 
-UnitPosition _readUnitPosition(FieldReader r) =>
-    UnitPosition(r.text('unit'), r.position('at'));
+UnitPosition _readUnitPosition(FieldReader r) => UnitPosition(
+  r.text('unit'),
+  r.position('at'),
+  movingUntil: r.maybe('moving_until_us', _readTime),
+);
 
 void _writeBurst(FieldWriter w, Burst burst) => w
   ..text('attacker', burst.attackerId)

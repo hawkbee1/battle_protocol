@@ -24,6 +24,189 @@
     "request": 4097,
     "reason": "target_not_seen"
   },
+  "relic_alert": {
+    "v": 1,
+    "type": "relic_alert",
+    "at_us": 18720000000,
+    "relic": "relic-3",
+    "team": "team-blue"
+  },
+  "goodbye": {
+    "v": 1,
+    "type": "goodbye",
+    "reason": "battle_ended"
+  },
+  "roster": {
+    "v": 1,
+    "type": "roster",
+    "units": [
+      {
+        "unit_type": "soldier",
+        "category": "soldier",
+        "price": 100,
+        "weapons": [
+          "rifle",
+          "machine_gun"
+        ]
+      },
+      {
+        "unit_type": "radio",
+        "category": "radio",
+        "price": 100,
+        "weapons": []
+      },
+      {
+        "unit_type": "test_unit",
+        "category": "soldier",
+        "price": 0,
+        "weapons": [
+          "rifle",
+          "machine_gun",
+          "anti_tank",
+          "mortar"
+        ]
+      }
+    ],
+    "weapons": [
+      {
+        "weapon": "rifle",
+        "price": 100
+      },
+      {
+        "weapon": "machine_gun",
+        "price": 100
+      },
+      {
+        "weapon": "anti_tank",
+        "price": 100
+      }
+    ]
+  },
+  "manager_notice": {
+    "v": 1,
+    "type": "manager_notice",
+    "account": "a-5d21"
+  },
+  "manager_notice_none": {
+    "v": 1,
+    "type": "manager_notice"
+  },
+  "tick_weather_changed": {
+    "v": 1,
+    "type": "tick_update",
+    "at_us": 18004200000,
+    "weather": "fog",
+    "moved": [],
+    "appeared": [],
+    "gone": [],
+    "events": [],
+    "bursts": [],
+    "unseen_hits": [],
+    "fired": [],
+    "own_units": [],
+    "hqs": [],
+    "hqs_gone": [],
+    "relics": []
+  },
+  "tick_rifle_shot": {
+    "v": 1,
+    "type": "tick_update",
+    "at_us": 18004800000,
+    "moved": [],
+    "appeared": [],
+    "gone": [],
+    "events": [
+      {
+        "type": "attacked",
+        "attacker": "u-rifle-5",
+        "section": "s-1c9e",
+        "weapon": "rifle",
+        "hit": true,
+        "impacts": [
+          {
+            "target": "u-enemy-6",
+            "target_type": "soldier",
+            "damage": 12.0,
+            "friendly": false,
+            "result": "damaged"
+          }
+        ]
+      }
+    ],
+    "bursts": [],
+    "unseen_hits": [],
+    "fired": [],
+    "own_units": [],
+    "hqs": [],
+    "hqs_gone": [],
+    "relics": []
+  },
+  "tick_unseen_hit": {
+    "v": 1,
+    "type": "tick_update",
+    "at_us": 18005000000,
+    "moved": [],
+    "appeared": [],
+    "gone": [],
+    "events": [],
+    "bursts": [],
+    "unseen_hits": [
+      {
+        "target": "u-rifle-3",
+        "damage": 12.0,
+        "result": "damaged"
+      }
+    ],
+    "fired": [],
+    "own_units": [],
+    "hqs": [],
+    "hqs_gone": [],
+    "relics": []
+  },
+  "tick_shot_refused_not_enough_ap": {
+    "v": 1,
+    "type": "tick_update",
+    "at_us": 18005200000,
+    "moved": [],
+    "appeared": [],
+    "gone": [],
+    "events": [
+      {
+        "type": "order_refused",
+        "seq": 7312,
+        "reason": "not_enough_ap"
+      }
+    ],
+    "bursts": [],
+    "unseen_hits": [],
+    "fired": [],
+    "own_units": [],
+    "hqs": [],
+    "hqs_gone": [],
+    "relics": []
+  },
+  "tick_shot_waits_for_weapon": {
+    "v": 1,
+    "type": "tick_update",
+    "at_us": 18005400000,
+    "moved": [],
+    "appeared": [],
+    "gone": [],
+    "events": [
+      {
+        "type": "order_delayed",
+        "seq": 7313,
+        "until_us": 18007400000
+      }
+    ],
+    "bursts": [],
+    "unseen_hits": [],
+    "fired": [],
+    "own_units": [],
+    "hqs": [],
+    "hqs_gone": [],
+    "relics": []
+  },
   "section_view": {
     "v": 1,
     "type": "section_view",
@@ -124,6 +307,7 @@
           25120.0,
           41.0
         ],
+        "moving_until_us": 18040000000,
         "flying": false,
         "weapon": "rifle",
         "private": {
@@ -140,7 +324,6 @@
           "xp_earned": 75.0,
           "xp_unspent": 5.0,
           "transport": "u-jeep-7",
-          "moving_until_us": 18040000000,
           "busy_until_us": 18006000000,
           "observing_until_us": 19800000000,
           "waiting": [
@@ -288,7 +471,8 @@
           4800.37,
           25600.12,
           38.4
-        ]
+        ],
+        "moving_until_us": 18020000000
       }
     ],
     "appeared": [
@@ -434,90 +618,6 @@
       }
     ]
   },
-  "relic_alert": {
-    "v": 1,
-    "type": "relic_alert",
-    "at_us": 18720000000,
-    "relic": "relic-3",
-    "team": "team-blue"
-  },
-  "goodbye": {
-    "v": 1,
-    "type": "goodbye",
-    "reason": "battle_ended"
-  },
-  "roster": {
-    "v": 1,
-    "type": "roster",
-    "units": [
-      {
-        "unit_type": "soldier",
-        "category": "soldier",
-        "price": 100,
-        "weapons": [
-          "rifle",
-          "machine_gun"
-        ]
-      },
-      {
-        "unit_type": "radio",
-        "category": "radio",
-        "price": 100,
-        "weapons": []
-      },
-      {
-        "unit_type": "test_unit",
-        "category": "soldier",
-        "price": 0,
-        "weapons": [
-          "rifle",
-          "machine_gun",
-          "anti_tank",
-          "mortar"
-        ]
-      }
-    ],
-    "weapons": [
-      {
-        "weapon": "rifle",
-        "price": 100
-      },
-      {
-        "weapon": "machine_gun",
-        "price": 100
-      },
-      {
-        "weapon": "anti_tank",
-        "price": 100
-      }
-    ]
-  },
-  "manager_notice": {
-    "v": 1,
-    "type": "manager_notice",
-    "account": "a-5d21"
-  },
-  "manager_notice_none": {
-    "v": 1,
-    "type": "manager_notice"
-  },
-  "tick_weather_changed": {
-    "v": 1,
-    "type": "tick_update",
-    "at_us": 18004200000,
-    "weather": "fog",
-    "moved": [],
-    "appeared": [],
-    "gone": [],
-    "events": [],
-    "bursts": [],
-    "unseen_hits": [],
-    "fired": [],
-    "own_units": [],
-    "hqs": [],
-    "hqs_gone": [],
-    "relics": []
-  },
   "tick_one_moving_unit": {
     "v": 1,
     "type": "tick_update",
@@ -529,7 +629,8 @@
           4800.37,
           25600.12,
           38.4
-        ]
+        ],
+        "moving_until_us": 18020000000
       }
     ],
     "appeared": [],
@@ -554,7 +655,8 @@
           4800.37,
           25600.12,
           38.4
-        ]
+        ],
+        "moving_until_us": 18020000000
       },
       {
         "unit": "u-tank-1",
@@ -562,7 +664,8 @@
           4835.87,
           25587.87,
           38.4
-        ]
+        ],
+        "moving_until_us": 18021000000
       },
       {
         "unit": "u-jeep-2",
@@ -570,7 +673,8 @@
           4871.37,
           25575.62,
           38.4
-        ]
+        ],
+        "moving_until_us": 18022000000
       },
       {
         "unit": "u-tank-3",
@@ -578,7 +682,8 @@
           4906.87,
           25563.37,
           38.4
-        ]
+        ],
+        "moving_until_us": 18023000000
       },
       {
         "unit": "u-jeep-4",
@@ -586,7 +691,8 @@
           4942.37,
           25551.12,
           38.4
-        ]
+        ],
+        "moving_until_us": 18024000000
       },
       {
         "unit": "u-tank-5",
@@ -594,7 +700,8 @@
           4977.87,
           25538.87,
           38.4
-        ]
+        ],
+        "moving_until_us": 18025000000
       },
       {
         "unit": "u-jeep-6",
@@ -602,7 +709,8 @@
           5013.37,
           25526.62,
           38.4
-        ]
+        ],
+        "moving_until_us": 18026000000
       },
       {
         "unit": "u-tank-7",
@@ -610,7 +718,8 @@
           5048.87,
           25514.37,
           38.4
-        ]
+        ],
+        "moving_until_us": 18027000000
       },
       {
         "unit": "u-jeep-8",
@@ -618,7 +727,8 @@
           5084.37,
           25502.12,
           38.4
-        ]
+        ],
+        "moving_until_us": 18028000000
       },
       {
         "unit": "u-tank-9",
@@ -626,7 +736,8 @@
           5119.87,
           25489.87,
           38.4
-        ]
+        ],
+        "moving_until_us": 18029000000
       }
     ],
     "appeared": [],
@@ -634,61 +745,6 @@
     "events": [],
     "bursts": [],
     "unseen_hits": [],
-    "fired": [],
-    "own_units": [],
-    "hqs": [],
-    "hqs_gone": [],
-    "relics": []
-  },
-  "tick_rifle_shot": {
-    "v": 1,
-    "type": "tick_update",
-    "at_us": 18004800000,
-    "moved": [],
-    "appeared": [],
-    "gone": [],
-    "events": [
-      {
-        "type": "attacked",
-        "attacker": "u-rifle-5",
-        "section": "s-1c9e",
-        "weapon": "rifle",
-        "hit": true,
-        "impacts": [
-          {
-            "target": "u-enemy-6",
-            "target_type": "soldier",
-            "damage": 12.0,
-            "friendly": false,
-            "result": "damaged"
-          }
-        ]
-      }
-    ],
-    "bursts": [],
-    "unseen_hits": [],
-    "fired": [],
-    "own_units": [],
-    "hqs": [],
-    "hqs_gone": [],
-    "relics": []
-  },
-  "tick_unseen_hit": {
-    "v": 1,
-    "type": "tick_update",
-    "at_us": 18005000000,
-    "moved": [],
-    "appeared": [],
-    "gone": [],
-    "events": [],
-    "bursts": [],
-    "unseen_hits": [
-      {
-        "target": "u-rifle-3",
-        "damage": 12.0,
-        "result": "damaged"
-      }
-    ],
     "fired": [],
     "own_units": [],
     "hqs": [],
@@ -1281,49 +1337,5 @@
       }
     ],
     "world": []
-  },
-  "tick_shot_refused_not_enough_ap": {
-    "v": 1,
-    "type": "tick_update",
-    "at_us": 18005200000,
-    "moved": [],
-    "appeared": [],
-    "gone": [],
-    "events": [
-      {
-        "type": "order_refused",
-        "seq": 7312,
-        "reason": "not_enough_ap"
-      }
-    ],
-    "bursts": [],
-    "unseen_hits": [],
-    "fired": [],
-    "own_units": [],
-    "hqs": [],
-    "hqs_gone": [],
-    "relics": []
-  },
-  "tick_shot_waits_for_weapon": {
-    "v": 1,
-    "type": "tick_update",
-    "at_us": 18005400000,
-    "moved": [],
-    "appeared": [],
-    "gone": [],
-    "events": [
-      {
-        "type": "order_delayed",
-        "seq": 7313,
-        "until_us": 18007400000
-      }
-    ],
-    "bursts": [],
-    "unseen_hits": [],
-    "fired": [],
-    "own_units": [],
-    "hqs": [],
-    "hqs_gone": [],
-    "relics": []
   }
 }

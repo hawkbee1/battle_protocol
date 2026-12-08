@@ -65,6 +65,7 @@ final List<UnitPosition> _tenVehicles = [
     UnitPosition(
       i.isEven ? 'u-jeep-$i' : 'u-tank-$i',
       Position.metres(4800.37 + i * 35.5, 25600.12 - i * 12.25, 38.4),
+      movingUntil: Duration(hours: 5, seconds: 20 + i),
     ),
 ];
 
@@ -137,6 +138,7 @@ final sampleHostMessages = <String, HostMessage>{
         hp: 64,
         maxHp: 100,
         position: Position.metres(4230.5, 25120, 41),
+        movingUntil: const Duration(hours: 5, seconds: 40),
         weapon: 'rifle',
         private: const UnitPrivate(
           sightRangeM: 60,
@@ -147,7 +149,6 @@ final sampleHostMessages = <String, HostMessage>{
           xpEarned: 75,
           xpUnspent: 5,
           transportId: 'u-jeep-7',
-          movingUntil: Duration(hours: 5, seconds: 40),
           busyUntil: Duration(hours: 5, seconds: 6),
           observingUntil: Duration(hours: 5, minutes: 30),
           waiting: [
