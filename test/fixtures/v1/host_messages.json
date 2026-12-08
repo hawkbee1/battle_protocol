@@ -1337,5 +1337,12 @@
       }
     ],
     "world": []
+  },
+  "log_reply": {
+    "v": 1,
+    "type": "log_reply",
+    "from": 120,
+    "total": 121,
+    "lines": "{\"at\":18000000,\"section\":\"s-1c9e\",\"player\":\"a-6531d2f0b8c4\",\"unit\":\"u-jeep-7\",\"results\":[]}"
   }
 }

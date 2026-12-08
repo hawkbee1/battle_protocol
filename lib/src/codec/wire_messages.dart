@@ -5,7 +5,7 @@ part of 'wire.dart';
 // tags is version 1: a new message is added at the end of its tags.
 
 /// The `type` of a client message.
-enum _ClientTag { signIn, sendCommand, resyncRequest, heartbeat }
+enum _ClientTag { signIn, sendCommand, resyncRequest, heartbeat, logRequest }
 
 /// The `type` of a host message.
 enum _HostTag {
@@ -19,6 +19,7 @@ enum _HostTag {
   goodbye,
   roster,
   managerNotice,
+  logReply,
 }
 
 /// Writes a client message: its type, then its fields.
@@ -39,6 +40,10 @@ void writeClientMessage(FieldWriter w, ClientMessage message) {
       w.choice('type', _ClientTag.resyncRequest);
     case Heartbeat():
       w.choice('type', _ClientTag.heartbeat);
+    case LogRequest(:final from):
+      w
+        ..choice('type', _ClientTag.logRequest)
+        ..integer('from', from);
   }
 }
 
@@ -56,6 +61,7 @@ ClientMessage readClientMessage(FieldReader r) =>
       ),
       _ClientTag.resyncRequest => const ResyncRequest(),
       _ClientTag.heartbeat => const Heartbeat(),
+      _ClientTag.logRequest => LogRequest(from: r.integer('from')),
     };
 
 /// Writes a host message: its type, then its fields.
@@ -147,6 +153,12 @@ void writeHostMessage(FieldWriter w, HostMessage message) {
       w
         ..choice('type', _HostTag.managerNotice)
         ..maybe('account', accountId, _writeOptionalText);
+    case LogReply(:final from, :final total, :final lines):
+      w
+        ..choice('type', _HostTag.logReply)
+        ..integer('from', from)
+        ..integer('total', total)
+        ..text('lines', lines);
   }
 }
 
@@ -208,6 +220,11 @@ HostMessage readHostMessage(FieldReader r) =>
       ),
       _HostTag.managerNotice => ManagerNotice(
         accountId: r.maybe('account', _readOptionalText),
+      ),
+      _HostTag.logReply => LogReply(
+        from: r.integer('from'),
+        total: r.integer('total'),
+        lines: r.text('lines'),
       ),
     };
 

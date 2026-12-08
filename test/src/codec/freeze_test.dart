@@ -148,7 +148,7 @@ void main() {
         sampleClientMessages.values,
         (m) => json.encodeClientMessage(m as ClientMessage),
         binary.decodeClientMessage,
-        4,
+        5,
       );
     });
 
@@ -157,7 +157,7 @@ void main() {
         sampleHostMessages.values,
         (m) => json.encodeHostMessage(m as HostMessage),
         binary.decodeHostMessage,
-        10,
+        11,
       );
     });
   });

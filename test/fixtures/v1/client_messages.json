@@ -41,5 +41,10 @@
   "heartbeat": {
     "v": 1,
     "type": "heartbeat"
+  },
+  "log_request": {
+    "v": 1,
+    "type": "log_request",
+    "from": 120
   }
 }

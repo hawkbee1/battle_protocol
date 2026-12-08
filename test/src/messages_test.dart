@@ -312,6 +312,18 @@ void main() {
     });
   });
 
+  group('decision 249 the log messages', () {
+    test('compare by their values, and ask from the start by default', () {
+      expect(const LogRequest().from, 0);
+      expect(const LogRequest(from: 3), const LogRequest(from: 3));
+      expect(const LogRequest(from: 3), isNot(equals(const LogRequest())));
+      expect(
+        const LogReply(from: 0, total: 1, lines: 'x'),
+        const LogReply(from: 0, total: 1, lines: 'x'),
+      );
+    });
+  });
+
   group('messages without fields', () {
     test('are equal and hash alike', () {
       expect(const ResyncRequest().hashCode, const ResyncRequest().hashCode);

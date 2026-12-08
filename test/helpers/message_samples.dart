@@ -24,6 +24,7 @@ final sampleClientMessages = <String, ClientMessage>{
   ),
   'resync_request': const ResyncRequest(),
   'heartbeat': const Heartbeat(),
+  'log_request': const LogRequest(from: 120),
 };
 
 const _ap = ApView(
@@ -313,6 +314,14 @@ final sampleHostMessages = <String, HostMessage>{
     team: 'team-blue',
   ),
   'goodbye': const Goodbye(GoodbyeReason.battleEnded),
+  // A page of a section's battle log (decision 249).
+  'log_reply': const LogReply(
+    from: 120,
+    total: 121,
+    lines:
+        '{"at":18000000,"section":"s-1c9e","player":"a-6531d2f0b8c4",'
+        '"unit":"u-jeep-7","results":[]}',
+  ),
   // What a battle with test units lets a section buy (M7.7): prices as in
   // `economy.yaml`, the allowed weapons as in `units.yaml`.
   'roster': const Roster(

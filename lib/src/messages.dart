@@ -96,6 +96,23 @@ final class Heartbeat extends ClientMessage {
   List<Object?> get props => const [];
 }
 
+/// {@template log_request}
+/// The client asks for the lines of its section's battle log so far, from
+/// the line number [from] on (decision 249): the host answers with a
+/// [LogReply], at most a page of lines, and the client asks again from
+/// where it stopped for the rest, or later for the lines since.
+/// {@endtemplate}
+final class LogRequest extends ClientMessage {
+  /// {@macro log_request}
+  const new({this.from = 0});
+
+  /// The number of the first line wanted; 0 for the whole log.
+  final int from;
+
+  @override
+  List<Object?> get props => [from];
+}
+
 /// A message from the host to one client.
 sealed class HostMessage extends Equatable {
   const new();
@@ -479,6 +496,31 @@ final class Goodbye extends HostMessage {
 
   @override
   List<Object?> get props => [reason];
+}
+
+/// {@template log_reply}
+/// The answer to a [LogRequest]: the lines of the section's battle log from
+/// the line number [from] on, [total] being the number of lines the log holds
+/// now (decisions 234, 237, 249). [lines] is their text in the plain form of
+/// `battle_stats`, one JSON object a line, whose players are accounts: the
+/// client asks the backend for their names (UNIT-32). It holds only what the
+/// section learned, never what its units did not see.
+/// {@endtemplate}
+final class LogReply extends HostMessage {
+  /// {@macro log_reply}
+  const new({required this.from, required this.total, required this.lines});
+
+  /// The number of the first line in [lines].
+  final int from;
+
+  /// The number of lines the log holds.
+  final int total;
+
+  /// The lines, as text.
+  final String lines;
+
+  @override
+  List<Object?> get props => [from, total, lines];
 }
 
 // The values of a section's view.
