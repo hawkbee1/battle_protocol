@@ -2,7 +2,7 @@ import 'package:battle_protocol/battle_protocol.dart';
 
 /// One sample of every client message, by its JSON type, with realistic
 /// values. The committed encodings of these samples freeze the messages of
-/// version 1 (`test/fixtures/v1/`).
+/// version 2 (`test/fixtures/v2/`).
 final sampleClientMessages = <String, ClientMessage>{
   'sign_in': const SignIn(
     battleId: 'b-0f3e91c2',
@@ -300,11 +300,7 @@ final sampleHostMessages = <String, HostMessage>{
         relicId: 'relic-4',
         position: Position.metres(3010, 23500, 9),
         owner: 'team-blue',
-        capture: const CaptureView(
-          ap: 50,
-          potAp: 50,
-          capturedAt: Duration(hours: 5, minutes: 40),
-        ),
+        capture: const CaptureView(ap: 45, potAp: 50),
       ),
     ],
   ),

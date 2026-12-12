@@ -2,8 +2,9 @@ import 'package:battle_protocol/src/values.dart';
 
 /// The version of the format every encoding writes and the only one the
 /// decoders read. A change that breaks the committed samples needs a new
-/// version (stack decision 2).
-const protocolVersion = 1;
+/// version (stack decision 2). Version 2 drops the capture time
+/// (decision 251); version 1 is not read any more.
+const protocolVersion = 2;
 
 /// The largest varint the format carries: the largest integer a
 /// JavaScript number holds exactly, so the web client reads what the host

@@ -29,7 +29,7 @@ Appwrite Functions share them (stack decisions 2, 3, 6 and 7 of the plan).
   as their SHA-256.
 - **Pure Dart, no I/O in `lib/`**: the caller passes bytes, text and a secure random.
 
-## The format (version 1)
+## The format (version 2)
 
 A data contract, versioned from the start. Every message lists its fields once
 (`lib/src/codec/wire.dart`), and two encodings write them:
@@ -48,11 +48,11 @@ A data contract, versioned from the start. Every message lists its fields once
 | Optional fields | a byte 0 or 1, then the value | left out (or `null`) |
 
 A battle log file is `BTLG`, the version, then one frame per entry (its length, then the
-entry), so the host can append entries one at a time. Decoders accept only version 1 and
+entry), so the host can append entries one at a time. Decoders accept only version 2 and
 throw a `ProtocolException`, and nothing else, for any other input: unknown types and
 fields, values of the wrong kind, truncated input, lengths beyond the input.
 
-**Frozen samples.** `test/fixtures/v1/` holds the binary (`.hex`) and JSON encodings of
+**Frozen samples.** `test/fixtures/v2/` holds the binary (`.hex`) and JSON encodings of
 one sample of every command, event and log entry (`test/helpers/samples.dart`), and a
 whole log. The tests fail when an encoding no longer matches them. A new order or event
 gets a new tag at the end of its list and a sample; add its encodings with

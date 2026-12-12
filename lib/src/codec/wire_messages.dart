@@ -2,7 +2,7 @@ part of 'wire.dart';
 
 // The fields of the messages between the host and its clients (M6 Issue 2),
 // in order. As for commands and events, the order of the fields and of the
-// tags is version 1: a new message is added at the end of its tags.
+// tags is version 2: a new message is added at the end of its tags.
 
 /// The `type` of a client message.
 enum _ClientTag { signIn, sendCommand, resyncRequest, heartbeat, logRequest }
@@ -424,14 +424,10 @@ RelicView _readRelicView(FieldReader r) => RelicView(
 
 void _writeCapture(FieldWriter w, CaptureView capture) => w
   ..number('ap', capture.ap)
-  ..number('pot_ap', capture.potAp)
-  ..maybe('captured_at_us', capture.capturedAt, _writeTime);
+  ..number('pot_ap', capture.potAp);
 
-CaptureView _readCapture(FieldReader r) => CaptureView(
-  ap: r.number('ap'),
-  potAp: r.number('pot_ap'),
-  capturedAt: r.maybe('captured_at_us', _readTime),
-);
+CaptureView _readCapture(FieldReader r) =>
+    CaptureView(ap: r.number('ap'), potAp: r.number('pot_ap'));
 
 void _writeHoldView(FieldWriter w, HoldView hold) => w
   ..text('team', hold.team)

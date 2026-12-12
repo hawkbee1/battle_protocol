@@ -521,18 +521,13 @@ final class ObservationStarted extends BattleEvent {
 // Relics.
 
 /// {@template added_to_capture}
-/// [unitId] added to the capture pot of [relicId], which holds [potAp];
-/// once full, the relic is captured at [capturedAt] unless an enemy comes
-/// (RELIC-05, RELIC-08).
+/// [unitId] added to the capture pot of [relicId], which holds [potAp]
+/// (RELIC-05). The contribution that fills the pot captures the relic in
+/// the same tick: `RelicCaptured` follows it (decision 251).
 /// {@endtemplate}
 final class AddedToCapture extends BattleEvent {
   /// {@macro added_to_capture}
-  const new({
-    required this.unitId,
-    required this.relicId,
-    required this.potAp,
-    this.capturedAt,
-  });
+  const new({required this.unitId, required this.relicId, required this.potAp});
 
   /// The contributor.
   final String unitId;
@@ -543,11 +538,8 @@ final class AddedToCapture extends BattleEvent {
   /// The AP in the pot.
   final double potAp;
 
-  /// The battle time of the capture; null while the pot is not full.
-  final Duration? capturedAt;
-
   @override
-  List<Object?> get props => [unitId, relicId, potAp, capturedAt];
+  List<Object?> get props => [unitId, relicId, potAp];
 }
 
 /// {@template added_to_push}

@@ -38,19 +38,42 @@ void main() {
 
     test('another version', () {
       expect(
-        () => codec.decodeEvent(bytes([2, 0])),
-        _refused('unsupported version 2'),
+        () => codec.decodeEvent(bytes([3, 0])),
+        _refused('unsupported version 3'),
       );
     });
 
+    test(
+      'decision 251 a version 1 frame throws UnsupportedVersionException',
+      () {
+        for (final decode in [
+          codec.decodeEvent,
+          codec.decodeHostMessage,
+          codec.decodeClientMessage,
+          codec.decodeEntry,
+        ]) {
+          expect(
+            () => decode(bytes([1, 0])),
+            throwsA(
+              isA<UnsupportedVersionException>().having(
+                (e) => e.version,
+                'version',
+                1,
+              ),
+            ),
+          );
+        }
+      },
+    );
+
     test('a client message of another version, with that version', () {
       expect(
-        () => codec.decodeClientMessage(bytes([2, 0])),
+        () => codec.decodeClientMessage(bytes([3, 0])),
         throwsA(
           isA<UnsupportedVersionException>().having(
             (e) => e.version,
             'version',
-            2,
+            3,
           ),
         ),
       );
@@ -185,8 +208,8 @@ void main() {
 
     test('another version', () {
       expect(
-        () => codec.decodeLog(bytes([0x42, 0x54, 0x4C, 0x47, 2])),
-        _refused('unsupported version 2'),
+        () => codec.decodeLog(bytes([0x42, 0x54, 0x4C, 0x47, 1])),
+        _refused('unsupported version 1'),
       );
     });
 

@@ -932,13 +932,14 @@ final class RelicView extends Equatable {
 }
 
 /// {@template capture_view}
-/// A team's capture pot on a relic (RELIC-05): [ap] of [potAp] put in, and,
-/// once it is full, the battle time [capturedAt] the relic becomes the
-/// team's unless an enemy enters the radius first (RELIC-08).
+/// A team's capture pot on a relic (RELIC-05): [ap] of [potAp] put in. The
+/// contribution that fills it captures the relic (decision 251), so a pot
+/// in view is never full; an enemy entering the radius empties it
+/// (RELIC-08).
 /// {@endtemplate}
 final class CaptureView extends Equatable {
   /// {@macro capture_view}
-  const new({required this.ap, required this.potAp, this.capturedAt});
+  const new({required this.ap, required this.potAp});
 
   /// The AP in the pot.
   final double ap;
@@ -946,11 +947,8 @@ final class CaptureView extends Equatable {
   /// The AP that fill it.
   final double potAp;
 
-  /// When the capture ends, once the pot is full.
-  final Duration? capturedAt;
-
   @override
-  List<Object?> get props => [ap, potAp, capturedAt];
+  List<Object?> get props => [ap, potAp];
 }
 
 /// {@template hold_view}

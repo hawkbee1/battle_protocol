@@ -116,15 +116,15 @@ void main() {
     });
 
     test('RELIC-05 Q-REL-17 a relic carries the capture pot of the '
-        "section's team, filling or full", () {
+        "section's team while it fills", () {
       final relics = (viaBinary(view) as SectionView).relics;
       final update = viaBinary(sampleHostMessages['tick_update']!);
 
       expect(relics.first.capture, isNull);
       expect(relics.last.capture, equals(const CaptureView(ap: 25, potAp: 50)));
       expect(
-        (update as TickUpdate).relics.single.capture!.capturedAt,
-        equals(const Duration(hours: 5, minutes: 40)),
+        (update as TickUpdate).relics.single.capture,
+        equals(const CaptureView(ap: 45, potAp: 50)),
       );
     });
   });
@@ -183,7 +183,7 @@ void main() {
 
       expect(viaBinary(alert), equals(alert));
       expect(jsonOf(alert), {
-        'v': 1,
+        'v': 2,
         'type': 'relic_alert',
         'at_us': const Duration(hours: 5, minutes: 12).inMicroseconds,
         'relic': 'relic-3',
@@ -204,7 +204,7 @@ void main() {
         );
       }
       expect(jsonOf(sampleHostMessages['manager_notice']!), {
-        'v': 1,
+        'v': 2,
         'type': 'manager_notice',
         'account': 'a-5d21',
       });
@@ -224,7 +224,7 @@ void main() {
         equals(roster),
       );
       expect(jsonOf(roster), {
-        'v': 1,
+        'v': 2,
         'type': 'roster',
         'units': [
           {

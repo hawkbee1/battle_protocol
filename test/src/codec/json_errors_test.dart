@@ -17,13 +17,13 @@ void main() {
   /// A valid command, as an AI agent sends it, with [changes] applied to
   /// its order.
   String command(Map<String, Object?> order) => jsonEncode({
-    'v': 1,
+    'v': 2,
     'sender': {'account': 'a', 'section': 's'},
     'sent_at_us': 0,
     'order': order,
   });
 
-  String event(Map<String, Object?> fields) => jsonEncode({'v': 1, ...fields});
+  String event(Map<String, Object?> fields) => jsonEncode({'v': 2, ...fields});
 
   group('JsonProtocolCodec reads', () {
     test('COMBAT-06 no waiting order that is not a unit order', () {
@@ -103,10 +103,26 @@ void main() {
 
     test('another version', () {
       expect(
-        () => codec.decodeEvent('{"v":2}'),
-        _refused('unsupported version 2'),
+        () => codec.decodeEvent('{"v":3}'),
+        _refused('unsupported version 3'),
       );
     });
+
+    test(
+      'decision 251 a version 1 message throws UnsupportedVersionException',
+      () {
+        expect(
+          () => codec.decodeHostMessage('{"v":1,"type":"heartbeat"}'),
+          throwsA(
+            isA<UnsupportedVersionException>().having(
+              (e) => e.version,
+              'version',
+              1,
+            ),
+          ),
+        );
+      },
+    );
 
     test('a client message of another version, with that version', () {
       expect(
@@ -313,7 +329,7 @@ void main() {
         expect(
           () => codec.decodeCommand(
             jsonEncode({
-              'v': 1,
+              'v': 2,
               'sender': 'me',
               'sent_at_us': 0,
               'order': {'type': 'store', 'unit': 'u'},

@@ -1,8 +1,8 @@
 import 'package:battle_protocol/battle_protocol.dart';
 
 /// One sample of every order, by its JSON type, with realistic values. The
-/// committed encodings of these samples freeze version 1 of the format
-/// (`test/fixtures/v1/`).
+/// committed encodings of these samples freeze version 2 of the format
+/// (`test/fixtures/v2/`).
 final sampleOrders = <String, Order>{
   'move': Move(
     unitId: 'u-jeep-7',
@@ -220,8 +220,7 @@ final sampleEvents = <String, BattleEvent>{
   'added_to_capture': const AddedToCapture(
     unitId: 'u-rifle-1',
     relicId: 'relic-3',
-    potAp: 50,
-    capturedAt: Duration(hours: 1, minutes: 30),
+    potAp: 45,
   ),
   'added_to_push': const AddedToPush(
     unitId: 'u-rifle-1',

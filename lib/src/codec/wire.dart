@@ -9,7 +9,7 @@ import 'package:battle_protocol/src/values.dart';
 part 'wire_messages.dart';
 
 // The fields of every message, in order, written and read once for both
-// encodings. The order of the fields and of the tags below is version 1 of
+// encodings. The order of the fields and of the tags below is version 2 of
 // the format: a new order or event is added at the end of its tags. A new
 // field of a host message's value is added after the others, and its
 // committed samples are written again: the host and its clients deploy
@@ -561,18 +561,12 @@ void writeEvent(FieldWriter w, BattleEvent event) {
         ..choice('type', _EventTag.observationStarted)
         ..text('unit', unitId)
         ..time('ends_at_us', endsAt);
-    case AddedToCapture(
-      :final unitId,
-      :final relicId,
-      :final potAp,
-      :final capturedAt,
-    ):
+    case AddedToCapture(:final unitId, :final relicId, :final potAp):
       w
         ..choice('type', _EventTag.addedToCapture)
         ..text('unit', unitId)
         ..text('relic', relicId)
-        ..number('pot_ap', potAp)
-        ..maybe('captured_at_us', capturedAt, (w, k, v) => w.time(k, v));
+        ..number('pot_ap', potAp);
     case AddedToPush(:final unitId, :final relicId, :final potAp):
       w
         ..choice('type', _EventTag.addedToPush)
@@ -848,7 +842,6 @@ BattleEvent readEvent(FieldReader r) {
       unitId: unit(),
       relicId: r.text('relic'),
       potAp: r.number('pot_ap'),
-      capturedAt: r.maybe('captured_at_us', (r, k) => r.time(k)),
     ),
     _EventTag.addedToPush => AddedToPush(
       unitId: unit(),

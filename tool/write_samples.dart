@@ -1,5 +1,5 @@
-// Adds the encodings of new samples to the committed fixtures of version 1
-// of the format, `test/fixtures/v1/`. It never changes a sample already
+// Adds the encodings of new samples to the committed fixtures of version 2
+// of the format, `test/fixtures/v2/`. It never changes a sample already
 // written: those freeze the format.
 //
 // Run from the package: dart run tool/write_samples.dart
@@ -16,7 +16,7 @@ import '../test/helpers/samples.dart';
 
 const _binary = BinaryProtocolCodec();
 const _json = JsonProtocolCodec();
-const _dir = 'test/fixtures/v1';
+const _dir = 'test/fixtures/v2';
 
 void main() {
   Directory(_dir).createSync(recursive: true);
