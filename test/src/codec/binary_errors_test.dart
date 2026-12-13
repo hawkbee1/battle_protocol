@@ -44,7 +44,7 @@ void main() {
     });
 
     test(
-      'decision 251 a version 1 frame throws UnsupportedVersionException',
+      'decision 251 a version 1 frame throws $UnsupportedVersionException',
       () {
         for (final decode in [
           codec.decodeEvent,

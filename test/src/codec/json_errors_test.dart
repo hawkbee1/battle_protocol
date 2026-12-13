@@ -109,7 +109,7 @@ void main() {
     });
 
     test(
-      'decision 251 a version 1 message throws UnsupportedVersionException',
+      'decision 251 a version 1 message throws $UnsupportedVersionException',
       () {
         expect(
           () => codec.decodeHostMessage('{"v":1,"type":"heartbeat"}'),
