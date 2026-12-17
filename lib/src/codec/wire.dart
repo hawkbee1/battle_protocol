@@ -53,6 +53,8 @@ enum _OrderTag {
   delegateHq,
   enterBattle,
   admitSection,
+  transferHq,
+  hqHeal,
 }
 
 /// The `type` of an event.
@@ -297,6 +299,14 @@ void writeOrder(FieldWriter w, Order order) {
       w
         ..choice('type', _OrderTag.delegateHq)
         ..text('account', accountId);
+    case TransferHq(:final sectionId):
+      w
+        ..choice('type', _OrderTag.transferHq)
+        ..text('section', sectionId);
+    case HqHeal(:final targetId):
+      w
+        ..choice('type', _OrderTag.hqHeal)
+        ..text('target', targetId);
     case EnterBattle():
       w.choice('type', _OrderTag.enterBattle);
     case AdmitSection(:final team, :final money, :final units):
@@ -395,6 +405,8 @@ Order readOrder(FieldReader r) {
     _OrderTag.acceptOffer => AcceptOffer(offerId: r.integer('offer')),
     _OrderTag.refuseOffer => RefuseOffer(offerId: r.integer('offer')),
     _OrderTag.delegateHq => DelegateHq(accountId: r.text('account')),
+    _OrderTag.transferHq => TransferHq(sectionId: r.text('section')),
+    _OrderTag.hqHeal => HqHeal(targetId: r.text('target')),
     _OrderTag.enterBattle => const EnterBattle(),
     _OrderTag.admitSection => AdmitSection(
       team: r.text('team'),

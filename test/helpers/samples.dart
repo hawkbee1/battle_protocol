@@ -77,6 +77,8 @@ final sampleOrders = <String, Order>{
     money: 500,
     units: [AdmittedUnit(unitId: 's-1c9e-commander', unitType: 'commander')],
   ),
+  'transfer_hq': const TransferHq(sectionId: 's-8f2a'),
+  'hq_heal': const HqHeal(targetId: 'u-4d2e'),
 };
 
 const _sender = Sender(accountId: 'a-6531d2f0b8c4', sectionId: 's-1c9e');

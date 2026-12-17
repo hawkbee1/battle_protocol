@@ -551,3 +551,33 @@ final class AdmitSection extends Order {
   @override
   List<Object?> get props => [team, money, units];
 }
+
+/// {@template transfer_hq}
+/// The HQ manager hands the HQ, and the role of managing it, to the player
+/// of [sectionId], a section of the same team (HQ-05, HQ-51).
+/// {@endtemplate}
+final class TransferHq extends Order {
+  /// {@macro transfer_hq}
+  const new({required this.sectionId});
+
+  /// The section whose player becomes the manager.
+  final String sectionId;
+
+  @override
+  List<Object?> get props => [sectionId];
+}
+
+/// {@template hq_heal}
+/// The HQ manager has the team's HQ heal [targetId] at once (HQ-09,
+/// HQ-50).
+/// {@endtemplate}
+final class HqHeal extends Order {
+  /// {@macro hq_heal}
+  const new({required this.targetId});
+
+  /// The healed unit.
+  final String targetId;
+
+  @override
+  List<Object?> get props => [targetId];
+}
