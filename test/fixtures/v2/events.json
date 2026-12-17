@@ -412,5 +412,12 @@
         "unit_type": "soldier"
       }
     ]
+  },
+  "hq_healed": {
+    "v": 2,
+    "type": "hq_healed",
+    "team": "red",
+    "target": "u-rifle-1",
+    "hp": 47.5
   }
 }

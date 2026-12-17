@@ -287,6 +287,7 @@ final sampleEvents = <String, BattleEvent>{
   ),
   'offer_accepted': const OfferAccepted(offerId: 1024),
   'offer_refused': const OfferRefused(offerId: 1025),
+  'hq_healed': const HqHealed(team: 'red', targetId: 'u-rifle-1', hp: 47.5),
   'manager_changed': const ManagerChanged(
     team: 'red',
     accountId: 'a-6531d2f0b8c4',

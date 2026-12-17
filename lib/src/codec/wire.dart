@@ -106,6 +106,7 @@ enum _EventTag {
   craterDug,
   sectionJoined,
   battleStartTime,
+  hqHealed,
 }
 
 /// Writes a log entry.
@@ -694,6 +695,12 @@ void writeEvent(FieldWriter w, BattleEvent event) {
       w
         ..choice('type', _EventTag.offerRefused)
         ..integer('offer', offerId);
+    case HqHealed(:final team, :final targetId, :final hp):
+      w
+        ..choice('type', _EventTag.hqHealed)
+        ..text('team', team)
+        ..text('target', targetId)
+        ..number('hp', hp);
     case ManagerChanged(:final team, :final accountId):
       w
         ..choice('type', _EventTag.managerChanged)
@@ -927,6 +934,11 @@ BattleEvent readEvent(FieldReader r) {
     ),
     _EventTag.offerAccepted => OfferAccepted(offerId: r.integer('offer')),
     _EventTag.offerRefused => OfferRefused(offerId: r.integer('offer')),
+    _EventTag.hqHealed => HqHealed(
+      team: r.text('team'),
+      targetId: r.text('target'),
+      hp: r.number('hp'),
+    ),
     _EventTag.managerChanged => ManagerChanged(
       team: r.text('team'),
       accountId: r.text('account'),

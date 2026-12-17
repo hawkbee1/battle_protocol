@@ -1134,3 +1134,23 @@ final class SectionJoined extends BattleEvent {
   @override
   List<Object?> get props => [sectionId, accountId, team, units];
 }
+
+/// {@template hq_healed}
+/// The HQ of [team] healed [targetId], which has [hp] HP (HQ-50).
+/// {@endtemplate}
+final class HqHealed extends BattleEvent {
+  /// {@macro hq_healed}
+  const new({required this.team, required this.targetId, required this.hp});
+
+  /// The team of the HQ.
+  final String team;
+
+  /// The healed unit.
+  final String targetId;
+
+  /// Its HP.
+  final double hp;
+
+  @override
+  List<Object?> get props => [team, targetId, hp];
+}
