@@ -2,7 +2,7 @@ import 'package:battle_protocol/battle_protocol.dart';
 
 /// One sample of every client message, by its JSON type, with realistic
 /// values. The committed encodings of these samples freeze the messages of
-/// version 2 (`test/fixtures/v2/`).
+/// version 3 (`test/fixtures/v3/`).
 final sampleClientMessages = <String, ClientMessage>{
   'sign_in': const SignIn(
     battleId: 'b-0f3e91c2',
@@ -32,6 +32,26 @@ const _ap = ApView(
   at: Duration(hours: 5, seconds: 3),
   perHour: 1,
   max: 30,
+);
+
+/// The team's HQ, a unit its team owns (decision 265): no section, and its
+/// private state for every section of its team.
+final _ownHq = UnitView(
+  unitId: 'hq-team-red',
+  unitType: 'hq',
+  team: 'team-red',
+  hp: 200,
+  maxHp: 200,
+  position: Position.metres(4990, 1490, 31),
+  private: const UnitPrivate(
+    sightRangeM: 30,
+    place: UnitPlace.deployed,
+    ap: _ap,
+    morale: 1,
+    rounds: 0,
+    xpEarned: 0,
+    xpUnspent: 0,
+  ),
 );
 
 /// An own unit of the sample section, with its private state.
@@ -172,20 +192,15 @@ final sampleHostMessages = <String, HostMessage>{
         flying: true,
         weapon: 'machine_gun',
       ),
-    ],
-    hqs: [
-      HqView(
-        team: 'team-red',
-        position: Position.metres(4990, 1490, 31),
-        hp: 1000,
-        maxHp: 1000,
-        ap: _ap,
-      ),
-      HqView(
+      _ownHq,
+      UnitView(
+        unitId: 'hq-team-blue',
+        unitType: 'hq',
         team: 'team-blue',
+        hp: 128,
+        maxHp: 200,
         position: Position.metres(5000, 48500, 12.5),
-        hp: 640,
-        maxHp: 1000,
+        movingUntil: const Duration(hours: 8, seconds: 3),
       ),
     ],
     relics: [
@@ -222,7 +237,14 @@ final sampleHostMessages = <String, HostMessage>{
   ),
   'tick_update': TickUpdate(
     at: const Duration(hours: 5, seconds: 4, milliseconds: 200),
-    moved: [_tenVehicles.first],
+    moved: [
+      _tenVehicles.first,
+      UnitPosition(
+        'hq-team-blue',
+        Position.metres(5000, 48520, 12.5),
+        movingUntil: const Duration(hours: 9, seconds: 4),
+      ),
+    ],
     appeared: [
       UnitView(
         unitId: 'u-enemy-6',
@@ -235,7 +257,7 @@ final sampleHostMessages = <String, HostMessage>{
         weapon: 'anti_tank',
       ),
     ],
-    gone: const ['u-heli-2'],
+    gone: const ['u-heli-2', 'hq-team-green'],
     events: const [
       MoveStarted(
         moverId: 'u-jeep-0',
@@ -284,17 +306,8 @@ final sampleHostMessages = <String, HostMessage>{
         ],
       ),
     ],
-    ownUnits: [_own(1)],
+    ownUnits: [_own(1), _ownHq],
     section: _section,
-    hqs: [
-      HqView(
-        team: 'team-blue',
-        position: Position.metres(5000, 48500, 12.5),
-        hp: 600,
-        maxHp: 1000,
-      ),
-    ],
-    hqsGone: const ['team-green'],
     relics: [
       RelicView(
         relicId: 'relic-4',
@@ -407,16 +420,7 @@ final sampleHostMessages = <String, HostMessage>{
     weather: 'rain',
     at: const Duration(hours: 5, seconds: 3),
     section: _section,
-    units: [for (var i = 0; i < 16; i++) _own(i)],
-    hqs: [
-      HqView(
-        team: 'team-red',
-        position: Position.metres(4990, 1490, 31),
-        hp: 1000,
-        maxHp: 1000,
-        ap: _ap,
-      ),
-    ],
+    units: [for (var i = 0; i < 16; i++) _own(i), _ownHq],
     relics: [
       for (var i = 1; i <= 8; i++)
         RelicView(

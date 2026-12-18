@@ -2,7 +2,7 @@ part of 'wire.dart';
 
 // The fields of the messages between the host and its clients (M6 Issue 2),
 // in order. As for commands and events, the order of the fields and of the
-// tags is version 2: a new message is added at the end of its tags.
+// tags is version 3: a new message is added at the end of its tags.
 
 /// The `type` of a client message.
 enum _ClientTag { signIn, sendCommand, resyncRequest, heartbeat, logRequest }
@@ -98,7 +98,6 @@ void writeHostMessage(FieldWriter w, HostMessage message) {
       :final weather,
       :final section,
       :final units,
-      :final hqs,
       :final relics,
       :final hold,
       :final world,
@@ -109,7 +108,6 @@ void writeHostMessage(FieldWriter w, HostMessage message) {
         ..text('weather', weather)
         ..item('section', section, _writeSectionPrivate)
         ..items('units', units, _writeUnitView)
-        ..items('hqs', hqs, _writeHqView)
         ..items('relics', relics, _writeRelicView)
         ..maybe('hold', hold, (w, k, v) => w.item(k, v, _writeHoldView))
         ..items('world', world, writeEvent);
@@ -131,8 +129,6 @@ void writeHostMessage(FieldWriter w, HostMessage message) {
           message.section,
           (w, k, v) => w.item(k, v, _writeSectionPrivate),
         )
-        ..items('hqs', message.hqs, _writeHqView)
-        ..texts('hqs_gone', message.hqsGone)
         ..items('relics', message.relics, _writeRelicView);
     case RelicAlert(:final at, :final relicId, :final team):
       w
@@ -187,7 +183,6 @@ HostMessage readHostMessage(FieldReader r) =>
         weather: r.text('weather'),
         section: r.item('section', _readSectionPrivate),
         units: r.items('units', _readUnitView),
-        hqs: r.items('hqs', _readHqView),
         relics: r.items('relics', _readRelicView),
         hold: r.maybe('hold', (r, k) => r.item(k, _readHoldView)),
         world: r.items('world', readEvent),
@@ -204,8 +199,6 @@ HostMessage readHostMessage(FieldReader r) =>
         fired: r.items('fired', _readFired),
         ownUnits: r.items('own_units', _readUnitView),
         section: r.maybe('section', (r, k) => r.item(k, _readSectionPrivate)),
-        hqs: r.items('hqs', _readHqView),
-        hqsGone: r.texts('hqs_gone'),
         relics: r.items('relics', _readRelicView),
       ),
       _HostTag.relicAlert => RelicAlert(
@@ -312,7 +305,7 @@ UnitPrivate _readUnitPrivate(FieldReader r) => UnitPrivate(
 void _writeUnitView(FieldWriter w, UnitView unit) => w
   ..text('unit', unit.unitId)
   ..text('unit_type', unit.unitType)
-  ..text('section', unit.sectionId)
+  ..maybe('section', unit.sectionId, _writeOptionalText)
   ..text('team', unit.team)
   ..number('hp', unit.hp)
   ..number('max_hp', unit.maxHp)
@@ -329,7 +322,7 @@ void _writeUnitView(FieldWriter w, UnitView unit) => w
 UnitView _readUnitView(FieldReader r) => UnitView(
   unitId: r.text('unit'),
   unitType: r.text('unit_type'),
-  sectionId: r.text('section'),
+  sectionId: r.maybe('section', _readOptionalText),
   team: r.text('team'),
   hp: r.number('hp'),
   maxHp: r.number('max_hp'),
@@ -392,21 +385,6 @@ Fired _readFired(FieldReader r) => Fired(
   weapon: r.text('weapon'),
   shots: r.integer('shots'),
   impacts: r.items('impacts', _readImpact),
-);
-
-void _writeHqView(FieldWriter w, HqView hq) => w
-  ..text('team', hq.team)
-  ..position('position', hq.position)
-  ..number('hp', hq.hp)
-  ..number('max_hp', hq.maxHp)
-  ..maybe('ap', hq.ap, (w, k, v) => w.item(k, v, _writeApView));
-
-HqView _readHqView(FieldReader r) => HqView(
-  team: r.text('team'),
-  position: r.position('position'),
-  hp: r.number('hp'),
-  maxHp: r.number('max_hp'),
-  ap: r.maybe('ap', (r, k) => r.item(k, _readApView)),
 );
 
 void _writeRelicView(FieldWriter w, RelicView relic) => w

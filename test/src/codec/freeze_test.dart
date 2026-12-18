@@ -8,9 +8,9 @@ import 'package:test/test.dart';
 import '../../helpers/message_samples.dart';
 import '../../helpers/samples.dart';
 
-/// The committed encodings of version 2 (`tool/write_samples.dart` adds
+/// The committed encodings of version 3 (`tool/write_samples.dart` adds
 /// new samples and never changes these).
-const _fixtures = 'test/fixtures/v2';
+const _fixtures = 'test/fixtures/v3';
 
 Map<String, Uint8List> _hexFile(String name) => {
   for (final line in File('$_fixtures/$name.hex').readAsLinesSync())
@@ -38,7 +38,7 @@ void main() {
     String Function(T) encodeJson,
     T Function(String) decodeJson,
   ) {
-    group('version 2 $file', () {
+    group('version 3 $file', () {
       final hex = _hexFile(file);
       final values = _jsonFile(file);
 
@@ -106,7 +106,7 @@ void main() {
     json.decodeHostMessage,
   );
 
-  group('version 2 battle log', () {
+  group('version 3 battle log', () {
     final log = _bytes(File('$_fixtures/log.hex').readAsStringSync().trim());
     final entries = sampleEntries.values.toList();
 

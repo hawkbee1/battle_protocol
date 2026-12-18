@@ -1,6 +1,6 @@
 {
   "sign_in_accepted": {
-    "v": 2,
+    "v": 3,
     "type": "sign_in_accepted",
     "account": "a-6531d2f0b8c4",
     "section": "s-1c9e",
@@ -8,24 +8,24 @@
     "battle_time_us": 18000250000
   },
   "sign_in_refused": {
-    "v": 2,
+    "v": 3,
     "type": "sign_in_refused",
     "reason": "no_section"
   },
   "command_accepted": {
-    "v": 2,
+    "v": 3,
     "type": "command_accepted",
     "request": 4096,
     "seq": 7311
   },
   "command_refused": {
-    "v": 2,
+    "v": 3,
     "type": "command_refused",
     "request": 4097,
     "reason": "target_not_seen"
   },
   "section_view": {
-    "v": 2,
+    "v": 3,
     "type": "section_view",
     "at_us": 18003000000,
     "weather": "rain",
@@ -170,34 +170,48 @@
         ],
         "flying": true,
         "weapon": "machine_gun"
-      }
-    ],
-    "hqs": [
+      },
       {
+        "unit": "hq-team-red",
+        "unit_type": "hq",
         "team": "team-red",
+        "hp": 200.0,
+        "max_hp": 200.0,
         "position": [
           4990.0,
           1490.0,
           31.0
         ],
-        "hp": 1000.0,
-        "max_hp": 1000.0,
-        "ap": {
-          "value": 17.25,
-          "at_us": 18003000000,
-          "per_hour": 1.0,
-          "max": 30.0
+        "flying": false,
+        "private": {
+          "place": "deployed",
+          "ap": {
+            "value": 17.25,
+            "at_us": 18003000000,
+            "per_hour": 1.0,
+            "max": 30.0
+          },
+          "sight_range_m": 30.0,
+          "morale": 1.0,
+          "rounds": 0,
+          "xp_earned": 0.0,
+          "xp_unspent": 0.0,
+          "waiting": []
         }
       },
       {
+        "unit": "hq-team-blue",
+        "unit_type": "hq",
         "team": "team-blue",
+        "hp": 128.0,
+        "max_hp": 200.0,
         "position": [
           5000.0,
           48500.0,
           12.5
         ],
-        "hp": 640.0,
-        "max_hp": 1000.0
+        "moving_until_us": 28803000000,
+        "flying": false
       }
     ],
     "relics": [
@@ -278,7 +292,7 @@
     ]
   },
   "tick_update": {
-    "v": 2,
+    "v": 3,
     "type": "tick_update",
     "at_us": 18004200000,
     "moved": [
@@ -290,6 +304,15 @@
           38.4
         ],
         "moving_until_us": 18020000000
+      },
+      {
+        "unit": "hq-team-blue",
+        "at": [
+          5000.0,
+          48520.0,
+          12.5
+        ],
+        "moving_until_us": 32404000000
       }
     ],
     "appeared": [
@@ -310,7 +333,8 @@
       }
     ],
     "gone": [
-      "u-heli-2"
+      "u-heli-2",
+      "hq-team-green"
     ],
     "events": [
       {
@@ -391,6 +415,34 @@
           "xp_unspent": 20.0,
           "waiting": []
         }
+      },
+      {
+        "unit": "hq-team-red",
+        "unit_type": "hq",
+        "team": "team-red",
+        "hp": 200.0,
+        "max_hp": 200.0,
+        "position": [
+          4990.0,
+          1490.0,
+          31.0
+        ],
+        "flying": false,
+        "private": {
+          "place": "deployed",
+          "ap": {
+            "value": 17.25,
+            "at_us": 18003000000,
+            "per_hour": 1.0,
+            "max": 30.0
+          },
+          "sight_range_m": 30.0,
+          "morale": 1.0,
+          "rounds": 0,
+          "xp_earned": 0.0,
+          "xp_unspent": 0.0,
+          "waiting": []
+        }
       }
     ],
     "section": {
@@ -403,21 +455,6 @@
       "prisoners": [],
       "offers": []
     },
-    "hqs": [
-      {
-        "team": "team-blue",
-        "position": [
-          5000.0,
-          48500.0,
-          12.5
-        ],
-        "hp": 600.0,
-        "max_hp": 1000.0
-      }
-    ],
-    "hqs_gone": [
-      "team-green"
-    ],
     "relics": [
       {
         "relic": "relic-4",
@@ -435,26 +472,26 @@
     ]
   },
   "relic_alert": {
-    "v": 2,
+    "v": 3,
     "type": "relic_alert",
     "at_us": 18720000000,
     "relic": "relic-3",
     "team": "team-blue"
   },
   "goodbye": {
-    "v": 2,
+    "v": 3,
     "type": "goodbye",
     "reason": "battle_ended"
   },
   "log_reply": {
-    "v": 2,
+    "v": 3,
     "type": "log_reply",
     "from": 120,
     "total": 121,
     "lines": "{\"at\":18000000,\"section\":\"s-1c9e\",\"player\":\"a-6531d2f0b8c4\",\"unit\":\"u-jeep-7\",\"results\":[]}"
   },
   "roster": {
-    "v": 2,
+    "v": 3,
     "type": "roster",
     "units": [
       {
@@ -500,16 +537,16 @@
     ]
   },
   "manager_notice": {
-    "v": 2,
+    "v": 3,
     "type": "manager_notice",
     "account": "a-5d21"
   },
   "manager_notice_none": {
-    "v": 2,
+    "v": 3,
     "type": "manager_notice"
   },
   "tick_weather_changed": {
-    "v": 2,
+    "v": 3,
     "type": "tick_update",
     "at_us": 18004200000,
     "weather": "fog",
@@ -521,12 +558,10 @@
     "unseen_hits": [],
     "fired": [],
     "own_units": [],
-    "hqs": [],
-    "hqs_gone": [],
     "relics": []
   },
   "tick_one_moving_unit": {
-    "v": 2,
+    "v": 3,
     "type": "tick_update",
     "at_us": 18004400000,
     "moved": [
@@ -547,12 +582,10 @@
     "unseen_hits": [],
     "fired": [],
     "own_units": [],
-    "hqs": [],
-    "hqs_gone": [],
     "relics": []
   },
   "tick_ten_moving_vehicles": {
-    "v": 2,
+    "v": 3,
     "type": "tick_update",
     "at_us": 18004600000,
     "moved": [
@@ -654,12 +687,10 @@
     "unseen_hits": [],
     "fired": [],
     "own_units": [],
-    "hqs": [],
-    "hqs_gone": [],
     "relics": []
   },
   "tick_rifle_shot": {
-    "v": 2,
+    "v": 3,
     "type": "tick_update",
     "at_us": 18004800000,
     "moved": [],
@@ -687,12 +718,10 @@
     "unseen_hits": [],
     "fired": [],
     "own_units": [],
-    "hqs": [],
-    "hqs_gone": [],
     "relics": []
   },
   "tick_unseen_hit": {
-    "v": 2,
+    "v": 3,
     "type": "tick_update",
     "at_us": 18005000000,
     "moved": [],
@@ -709,12 +738,10 @@
     ],
     "fired": [],
     "own_units": [],
-    "hqs": [],
-    "hqs_gone": [],
     "relics": []
   },
   "tick_shot_refused_not_enough_ap": {
-    "v": 2,
+    "v": 3,
     "type": "tick_update",
     "at_us": 18005200000,
     "moved": [],
@@ -731,12 +758,10 @@
     "unseen_hits": [],
     "fired": [],
     "own_units": [],
-    "hqs": [],
-    "hqs_gone": [],
     "relics": []
   },
   "tick_shot_waits_for_weapon": {
-    "v": 2,
+    "v": 3,
     "type": "tick_update",
     "at_us": 18005400000,
     "moved": [],
@@ -753,12 +778,10 @@
     "unseen_hits": [],
     "fired": [],
     "own_units": [],
-    "hqs": [],
-    "hqs_gone": [],
     "relics": []
   },
   "section_view_16_units": {
-    "v": 2,
+    "v": 3,
     "type": "section_view",
     "at_us": 18003000000,
     "weather": "rain",
@@ -1252,23 +1275,33 @@
           "xp_unspent": 20.0,
           "waiting": []
         }
-      }
-    ],
-    "hqs": [
+      },
       {
+        "unit": "hq-team-red",
+        "unit_type": "hq",
         "team": "team-red",
+        "hp": 200.0,
+        "max_hp": 200.0,
         "position": [
           4990.0,
           1490.0,
           31.0
         ],
-        "hp": 1000.0,
-        "max_hp": 1000.0,
-        "ap": {
-          "value": 17.25,
-          "at_us": 18003000000,
-          "per_hour": 1.0,
-          "max": 30.0
+        "flying": false,
+        "private": {
+          "place": "deployed",
+          "ap": {
+            "value": 17.25,
+            "at_us": 18003000000,
+            "per_hour": 1.0,
+            "max": 30.0
+          },
+          "sight_range_m": 30.0,
+          "morale": 1.0,
+          "rounds": 0,
+          "xp_earned": 0.0,
+          "xp_unspent": 0.0,
+          "waiting": []
         }
       }
     ],

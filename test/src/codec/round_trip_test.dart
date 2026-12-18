@@ -178,7 +178,7 @@ void main() {
       expect(
         json,
         equals({
-          'v': 2,
+          'v': 3,
           'type': 'eliminated',
           'team': 'red',
           'loss': 'lost_with_bridge',
@@ -187,7 +187,7 @@ void main() {
     });
 
     test('reads a whole number where a double is expected', () {
-      const text = '{"v":2,"type":"repaired","target":"t","hp":180}';
+      const text = '{"v":3,"type":"repaired","target":"t","hp":180}';
       expect(
         json.decodeEvent(text),
         equals(const Repaired(targetId: 't', hp: 180)),
@@ -196,13 +196,13 @@ void main() {
 
     test('reads a null optional field as absent', () {
       const text =
-          '{"v":2,"type":"relic_lost","relic":"r","previous_owner":null}';
+          '{"v":3,"type":"relic_lost","relic":"r","previous_owner":null}';
       expect(json.decodeEvent(text), equals(const RelicLost(relicId: 'r')));
     });
 
     test('writes positions in metres and rounds them to the centimetre', () {
       const text =
-          '{"v":2,"type":"unit_deployed","unit":"u","at":[1.234,2.5,-3.006]}';
+          '{"v":3,"type":"unit_deployed","unit":"u","at":[1.234,2.5,-3.006]}';
       expect(
         json.decodeEvent(text),
         equals(const UnitDeployed(unitId: 'u', at: Position(123, 250, -301))),

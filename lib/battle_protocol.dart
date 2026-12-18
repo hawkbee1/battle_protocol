@@ -2,7 +2,7 @@
 /// and its clients, and the API key format of Battle Team, shared by the
 /// host, the client and the functions.
 ///
-/// Pure Dart with no I/O. Two encodings of version 2 of the format: compact
+/// Pure Dart with no I/O. Two encodings of version 3 of the format: compact
 /// binary for the battle log and the socket, JSON for HTTPS calls.
 library;
 

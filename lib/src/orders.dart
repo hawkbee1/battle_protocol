@@ -233,7 +233,8 @@ final class Resume extends UnitOrder {
 }
 
 /// {@template heal}
-/// [unitId] heals [targetId] at once (COMBAT-07, UNIT-35).
+/// [unitId] heals [targetId] at once (COMBAT-07, UNIT-35), the HQ
+/// included (HQ-50).
 /// {@endtemplate}
 final class Heal extends UnitOrder {
   /// {@macro heal}
@@ -332,24 +333,6 @@ final class BuyNode extends UnitOrder {
 
   @override
   List<Object?> get props => [unitId, stat, step];
-}
-
-/// {@template move_hq}
-/// The HQ manager moves the team's HQ to [to], along the client's [path]
-/// when it sends one (HQ-09, HQ-10).
-/// {@endtemplate}
-final class MoveHq extends Order {
-  /// {@macro move_hq}
-  const new({required this.to, this.path});
-
-  /// Where to go.
-  final Position to;
-
-  /// The client's path.
-  final List<Cell>? path;
-
-  @override
-  List<Object?> get props => [to, path];
 }
 
 /// {@template buy_unit}
@@ -565,19 +548,4 @@ final class TransferHq extends Order {
 
   @override
   List<Object?> get props => [sectionId];
-}
-
-/// {@template hq_heal}
-/// The HQ manager has the team's HQ heal [targetId] at once (HQ-09,
-/// HQ-50).
-/// {@endtemplate}
-final class HqHeal extends Order {
-  /// {@macro hq_heal}
-  const new({required this.targetId});
-
-  /// The healed unit.
-  final String targetId;
-
-  @override
-  List<Object?> get props => [targetId];
 }

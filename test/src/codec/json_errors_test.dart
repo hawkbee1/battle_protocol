@@ -17,13 +17,13 @@ void main() {
   /// A valid command, as an AI agent sends it, with [changes] applied to
   /// its order.
   String command(Map<String, Object?> order) => jsonEncode({
-    'v': 2,
+    'v': 3,
     'sender': {'account': 'a', 'section': 's'},
     'sent_at_us': 0,
     'order': order,
   });
 
-  String event(Map<String, Object?> fields) => jsonEncode({'v': 2, ...fields});
+  String event(Map<String, Object?> fields) => jsonEncode({'v': 3, ...fields});
 
   group('JsonProtocolCodec reads', () {
     test('COMBAT-06 no waiting order that is not a unit order', () {
@@ -103,35 +103,35 @@ void main() {
 
     test('another version', () {
       expect(
-        () => codec.decodeEvent('{"v":3}'),
-        _refused('unsupported version 3'),
+        () => codec.decodeEvent('{"v":4}'),
+        _refused('unsupported version 4'),
       );
     });
 
-    test(
-      'decision 251 a version 1 message throws $UnsupportedVersionException',
-      () {
+    for (final (version, rule) in [(1, 'decision 251'), (2, 'Q-HQ-20')]) {
+      test('$rule a version $version message throws '
+          '$UnsupportedVersionException', () {
         expect(
-          () => codec.decodeHostMessage('{"v":1,"type":"heartbeat"}'),
+          () => codec.decodeHostMessage('{"v":$version,"type":"heartbeat"}'),
           throwsA(
             isA<UnsupportedVersionException>().having(
               (e) => e.version,
               'version',
-              1,
+              version,
             ),
           ),
         );
-      },
-    );
+      });
+    }
 
     test('a client message of another version, with that version', () {
       expect(
-        () => codec.decodeClientMessage('{"v":3,"type":"heartbeat"}'),
+        () => codec.decodeClientMessage('{"v":4,"type":"heartbeat"}'),
         throwsA(
           isA<UnsupportedVersionException>().having(
             (e) => e.version,
             'version',
-            3,
+            4,
           ),
         ),
       );
@@ -329,7 +329,7 @@ void main() {
         expect(
           () => codec.decodeCommand(
             jsonEncode({
-              'v': 2,
+              'v': 3,
               'sender': 'me',
               'sent_at_us': 0,
               'order': {'type': 'store', 'unit': 'u'},

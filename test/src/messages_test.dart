@@ -37,7 +37,7 @@ void main() {
       final units = jsonOf(view)['units']! as List<Object?>;
       final others = [
         for (final unit in units.cast<Map<String, Object?>>())
-          if (unit['section'] != 's-1c9e') unit,
+          if (unit.containsKey('section') && unit['section'] != 's-1c9e') unit,
       ];
 
       expect(others, isNotEmpty);
@@ -46,14 +46,46 @@ void main() {
       }
     });
 
-    test('MAP-49 decision 232 carries the relics, its own HQ with its AP and '
-        'an enemy HQ without', () {
+    test('MAP-49 decision 232 carries the relics', () {
       final decoded = viaBinary(view) as SectionView;
 
       expect(decoded.relics.map((r) => r.relicId), ['relic-3', 'relic-4']);
       expect(decoded.relics.last.owner, isNull);
-      expect(decoded.hqs.first.ap, isNotNull);
-      expect(decoded.hqs.last.ap, isNull);
+    });
+
+    group('decision 265 the HQs among the units', () {
+      UnitView hqOf(SectionView view, String team) =>
+          view.units.singleWhere((u) => u.unitId == 'hq-$team');
+
+      test("its own team's HQ has no section and carries its AP", () {
+        final hq = hqOf(viaBinary(view) as SectionView, 'team-red');
+
+        expect(hq.sectionId, isNull);
+        expect(hq.unitType, equals('hq'));
+        expect(hq.private?.ap, isNotNull);
+      });
+
+      test('decision 237 an enemy HQ carries no private state, and its '
+          'move end (decision 236)', () {
+        final hq = hqOf(viaBinary(view) as SectionView, 'team-blue');
+
+        expect(hq.sectionId, isNull);
+        expect(hq.private, isNull);
+        expect(hq.movingUntil, equals(const Duration(hours: 8, seconds: 3)));
+      });
+
+      test('a team-owned unit leaves out its section in JSON', () {
+        final units = jsonOf(view)['units']! as List<Object?>;
+        final hqs = [
+          for (final unit in units.cast<Map<String, Object?>>())
+            if (unit['unit_type'] == 'hq') unit,
+        ];
+
+        expect(hqs, hasLength(2));
+        for (final hq in hqs) {
+          expect(hq, isNot(contains('section')));
+        }
+      });
     });
 
     test('RELIC-16 carries the victory countdown', () {
@@ -183,7 +215,7 @@ void main() {
 
       expect(viaBinary(alert), equals(alert));
       expect(jsonOf(alert), {
-        'v': 2,
+        'v': 3,
         'type': 'relic_alert',
         'at_us': const Duration(hours: 5, minutes: 12).inMicroseconds,
         'relic': 'relic-3',
@@ -204,7 +236,7 @@ void main() {
         );
       }
       expect(jsonOf(sampleHostMessages['manager_notice']!), {
-        'v': 2,
+        'v': 3,
         'type': 'manager_notice',
         'account': 'a-5d21',
       });
@@ -224,7 +256,7 @@ void main() {
         equals(roster),
       );
       expect(jsonOf(roster), {
-        'v': 2,
+        'v': 3,
         'type': 'roster',
         'units': [
           {

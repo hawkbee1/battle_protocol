@@ -9,7 +9,7 @@ import 'package:battle_protocol/src/values.dart';
 part 'wire_messages.dart';
 
 // The fields of every message, in order, written and read once for both
-// encodings. The order of the fields and of the tags below is version 2 of
+// encodings. The order of the fields and of the tags below is version 3 of
 // the format: a new order or event is added at the end of its tags. A new
 // field of a host message's value is added after the others, and its
 // committed samples are written again: the host and its clients deploy
@@ -41,7 +41,6 @@ enum _OrderTag {
   recall,
   deploy,
   buyNode,
-  moveHq,
   buyUnit,
   buyWeapon,
   buyGuildCamp,
@@ -54,7 +53,6 @@ enum _OrderTag {
   enterBattle,
   admitSection,
   transferHq,
-  hqHeal,
 }
 
 /// The `type` of an event.
@@ -106,7 +104,6 @@ enum _EventTag {
   craterDug,
   sectionJoined,
   battleStartTime,
-  hqHealed,
 }
 
 /// Writes a log entry.
@@ -256,11 +253,6 @@ void writeOrder(FieldWriter w, Order order) {
         ..text('unit', unitId)
         ..text('stat', stat)
         ..integer('step', step);
-    case MoveHq(:final to, :final path):
-      w
-        ..choice('type', _OrderTag.moveHq)
-        ..position('to', to)
-        ..maybe('path', path, _writePath);
     case BuyUnit(:final unitType):
       w
         ..choice('type', _OrderTag.buyUnit)
@@ -304,10 +296,6 @@ void writeOrder(FieldWriter w, Order order) {
       w
         ..choice('type', _OrderTag.transferHq)
         ..text('section', sectionId);
-    case HqHeal(:final targetId):
-      w
-        ..choice('type', _OrderTag.hqHeal)
-        ..text('target', targetId);
     case EnterBattle():
       w.choice('type', _OrderTag.enterBattle);
     case AdmitSection(:final team, :final money, :final units):
@@ -382,10 +370,6 @@ Order readOrder(FieldReader r) {
       stat: r.text('stat'),
       step: r.integer('step'),
     ),
-    _OrderTag.moveHq => MoveHq(
-      to: r.position('to'),
-      path: r.maybe('path', _readPath),
-    ),
     _OrderTag.buyUnit => BuyUnit(unitType: r.text('unit_type')),
     _OrderTag.buyWeapon => BuyWeapon(weapon: r.text('weapon')),
     _OrderTag.buyGuildCamp => const BuyGuildCamp(),
@@ -407,7 +391,6 @@ Order readOrder(FieldReader r) {
     _OrderTag.refuseOffer => RefuseOffer(offerId: r.integer('offer')),
     _OrderTag.delegateHq => DelegateHq(accountId: r.text('account')),
     _OrderTag.transferHq => TransferHq(sectionId: r.text('section')),
-    _OrderTag.hqHeal => HqHeal(targetId: r.text('target')),
     _OrderTag.enterBattle => const EnterBattle(),
     _OrderTag.admitSection => AdmitSection(
       team: r.text('team'),
@@ -695,12 +678,6 @@ void writeEvent(FieldWriter w, BattleEvent event) {
       w
         ..choice('type', _EventTag.offerRefused)
         ..integer('offer', offerId);
-    case HqHealed(:final team, :final targetId, :final hp):
-      w
-        ..choice('type', _EventTag.hqHealed)
-        ..text('team', team)
-        ..text('target', targetId)
-        ..number('hp', hp);
     case ManagerChanged(:final team, :final accountId):
       w
         ..choice('type', _EventTag.managerChanged)
@@ -934,11 +911,6 @@ BattleEvent readEvent(FieldReader r) {
     ),
     _EventTag.offerAccepted => OfferAccepted(offerId: r.integer('offer')),
     _EventTag.offerRefused => OfferRefused(offerId: r.integer('offer')),
-    _EventTag.hqHealed => HqHealed(
-      team: r.text('team'),
-      targetId: r.text('target'),
-      hp: r.number('hp'),
-    ),
     _EventTag.managerChanged => ManagerChanged(
       team: r.text('team'),
       accountId: r.text('account'),

@@ -9,7 +9,7 @@ Appwrite Functions share them (stack decisions 2, 3, 6 and 7 of the plan).
 
 - **Commands** (Command pattern): an `Order` (sealed: moves, shots, weapons, flight,
   transports, role actions, captures and pushes, storage, purchases, transfers, tree
-  nodes, prisoner offers, the HQ and its manager) with its sender (account, section), the
+  nodes, prisoner offers, the HQ's manager) with its sender (account, section), the
   sender's time, and the origin (player, AI or server) and sequence number the host
   stamps on it.
 - **Events**: the sealed `BattleEvent`s the host produces. An attack's outcome (hit or
@@ -21,7 +21,7 @@ Appwrite Functions share them (stack decisions 2, 3, 6 and 7 of the plan).
   `SendCommand` (a command with the client's request ID), `ResyncRequest`, `Heartbeat`,
   `LogRequest` (a page of its section's battle log);
   from the host, `SignInAccepted` or `SignInRefused`, `CommandAccepted` or
-  `CommandRefused`, a section's whole `SectionView` (its units and private state, HQs,
+  `CommandRefused`, a section's whole `SectionView` (its units, its team's HQ among them, private state,
   relics, victory countdown, delta layer), each tick's `TickUpdate` (positions of
   moving units, units in and out of sight, events, grouped bursts, unseen hits, changed
   private state), `RelicAlert`, `LogReply` (that page) and `Goodbye`.
@@ -29,7 +29,7 @@ Appwrite Functions share them (stack decisions 2, 3, 6 and 7 of the plan).
   as their SHA-256.
 - **Pure Dart, no I/O in `lib/`**: the caller passes bytes, text and a secure random.
 
-## The format (version 2)
+## The format (version 3)
 
 A data contract, versioned from the start. Every message lists its fields once
 (`lib/src/codec/wire.dart`), and two encodings write them:
@@ -37,7 +37,7 @@ A data contract, versioned from the start. Every message lists its fields once
 | | Binary (`BinaryProtocolCodec`) | JSON (`JsonProtocolCodec`) |
 |---|---|---|
 | Used for | the battle log and the socket | HTTPS calls (AI agents, the server) |
-| Version | a varint first | `"v": 1` |
+| Version | a varint first | `"v": 3` |
 | Integers | zigzag LEB128 varints, from −2^52 to 2^52 − 1 | numbers |
 | Doubles | little-endian IEEE 754, exact | numbers |
 | Times | microseconds, as integers | `*_us` fields, microseconds |
@@ -48,11 +48,11 @@ A data contract, versioned from the start. Every message lists its fields once
 | Optional fields | a byte 0 or 1, then the value | left out (or `null`) |
 
 A battle log file is `BTLG`, the version, then one frame per entry (its length, then the
-entry), so the host can append entries one at a time. Decoders accept only version 2 and
+entry), so the host can append entries one at a time. Decoders accept only version 3 and
 throw a `ProtocolException`, and nothing else, for any other input: unknown types and
 fields, values of the wrong kind, truncated input, lengths beyond the input.
 
-**Frozen samples.** `test/fixtures/v2/` holds the binary (`.hex`) and JSON encodings of
+**Frozen samples.** `test/fixtures/v3/` holds the binary (`.hex`) and JSON encodings of
 one sample of every command, event and log entry (`test/helpers/samples.dart`), and a
 whole log. The tests fail when an encoding no longer matches them. A new order or event
 gets a new tag at the end of its list and a sample; add its encodings with

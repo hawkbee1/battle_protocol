@@ -38,42 +38,44 @@ void main() {
 
     test('another version', () {
       expect(
-        () => codec.decodeEvent(bytes([3, 0])),
-        _refused('unsupported version 3'),
+        () => codec.decodeEvent(bytes([4, 0])),
+        _refused('unsupported version 4'),
       );
     });
 
-    test(
-      'decision 251 a version 1 frame throws $UnsupportedVersionException',
-      () {
-        for (final decode in [
-          codec.decodeEvent,
-          codec.decodeHostMessage,
-          codec.decodeClientMessage,
-          codec.decodeEntry,
-        ]) {
-          expect(
-            () => decode(bytes([1, 0])),
-            throwsA(
-              isA<UnsupportedVersionException>().having(
-                (e) => e.version,
-                'version',
-                1,
+    for (final (version, rule) in [(1, 'decision 251'), (2, 'Q-HQ-20')]) {
+      test(
+        '$rule a version $version frame throws $UnsupportedVersionException',
+        () {
+          for (final decode in [
+            codec.decodeEvent,
+            codec.decodeHostMessage,
+            codec.decodeClientMessage,
+            codec.decodeEntry,
+          ]) {
+            expect(
+              () => decode(bytes([version, 0])),
+              throwsA(
+                isA<UnsupportedVersionException>().having(
+                  (e) => e.version,
+                  'version',
+                  version,
+                ),
               ),
-            ),
-          );
-        }
-      },
-    );
+            );
+          }
+        },
+      );
+    }
 
     test('a client message of another version, with that version', () {
       expect(
-        () => codec.decodeClientMessage(bytes([3, 0])),
+        () => codec.decodeClientMessage(bytes([4, 0])),
         throwsA(
           isA<UnsupportedVersionException>().having(
             (e) => e.version,
             'version',
-            3,
+            4,
           ),
         ),
       );
@@ -208,8 +210,8 @@ void main() {
 
     test('another version', () {
       expect(
-        () => codec.decodeLog(bytes([0x42, 0x54, 0x4C, 0x47, 1])),
-        _refused('unsupported version 1'),
+        () => codec.decodeLog(bytes([0x42, 0x54, 0x4C, 0x47, 2])),
+        _refused('unsupported version 2'),
       );
     });
 

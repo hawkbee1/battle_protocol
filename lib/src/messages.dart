@@ -222,7 +222,6 @@ final class SectionView extends HostMessage {
     required this.weather,
     required this.section,
     required this.units,
-    required this.hqs,
     required this.relics,
     required this.world,
     this.hold,
@@ -239,12 +238,10 @@ final class SectionView extends HostMessage {
   /// The section's own state.
   final SectionPrivate section;
 
-  /// Its own units, wherever they are, with their private state, and the
-  /// other units it sees.
+  /// Its own units, wherever they are, with their private state, its
+  /// team's HQ with its private state (decision 265), and the other units
+  /// it sees.
   final List<UnitView> units;
-
-  /// Its team's HQ and the enemy HQs it sees.
-  final List<HqView> hqs;
 
   /// Every relic (MAP-49).
   final List<RelicView> relics;
@@ -258,16 +255,7 @@ final class SectionView extends HostMessage {
   final List<BattleEvent> world;
 
   @override
-  List<Object?> get props => [
-    at,
-    weather,
-    section,
-    units,
-    hqs,
-    relics,
-    hold,
-    world,
-  ];
+  List<Object?> get props => [at, weather, section, units, relics, hold, world];
 }
 
 /// {@template tick_update}
@@ -288,8 +276,6 @@ final class TickUpdate extends HostMessage {
     this.fired = const [],
     this.ownUnits = const [],
     this.section,
-    this.hqs = const [],
-    this.hqsGone = const [],
     this.relics = const [],
   });
 
@@ -331,12 +317,6 @@ final class TickUpdate extends HostMessage {
   /// Its own state, when it changed.
   final SectionPrivate? section;
 
-  /// The HQs that came into its sight or changed, whole.
-  final List<HqView> hqs;
-
-  /// The teams whose HQ went out of its sight.
-  final List<String> hqsGone;
-
   /// The relics that moved or changed owner (MAP-49).
   final List<RelicView> relics;
 
@@ -353,8 +333,6 @@ final class TickUpdate extends HostMessage {
     fired,
     ownUnits,
     section,
-    hqs,
-    hqsGone,
     relics,
   ];
 }
@@ -675,10 +653,10 @@ final class UnitView extends Equatable {
   const new({
     required this.unitId,
     required this.unitType,
-    required this.sectionId,
     required this.team,
     required this.hp,
     required this.maxHp,
+    this.sectionId,
     this.position,
     this.movingUntil,
     this.flying = false,
@@ -692,11 +670,11 @@ final class UnitView extends Equatable {
   /// Its type.
   final String unitType;
 
-  /// Its section.
-  final String sectionId;
+  /// Its section; null for a unit its team owns, the HQ (decision 265).
+  final String? sectionId;
 
-  /// Its section's team: a unit seen shows whether it is a friend
-  /// (Q-MAP-27, assumed).
+  /// Its team: a unit seen shows whether it is a friend (Q-MAP-27,
+  /// assumed).
   final String team;
 
   /// Its hit points.
@@ -865,39 +843,6 @@ final class Fired extends Equatable {
 
   @override
   List<Object?> get props => [attackerId, sectionId, weapon, shots, impacts];
-}
-
-/// {@template hq_view}
-/// The HQ of [team] as a section knows it: its own team's always, an enemy
-/// HQ while seen or reported (MAP-49). Its [ap] is for its own team only.
-/// {@endtemplate}
-final class HqView extends Equatable {
-  /// {@macro hq_view}
-  const new({
-    required this.team,
-    required this.position,
-    required this.hp,
-    required this.maxHp,
-    this.ap,
-  });
-
-  /// The team.
-  final String team;
-
-  /// Where it stands.
-  final Position position;
-
-  /// Its hit points.
-  final double hp;
-
-  /// Its hit points at full health.
-  final double maxHp;
-
-  /// Its AP pool, for its own team (HQ-14).
-  final ApView? ap;
-
-  @override
-  List<Object?> get props => [team, position, hp, maxHp, ap];
 }
 
 /// {@template relic_view}

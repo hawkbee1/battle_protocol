@@ -1,8 +1,8 @@
 import 'package:battle_protocol/battle_protocol.dart';
 
 /// One sample of every order, by its JSON type, with realistic values. The
-/// committed encodings of these samples freeze version 2 of the format
-/// (`test/fixtures/v2/`).
+/// committed encodings of these samples freeze version 3 of the format
+/// (`test/fixtures/v3/`).
 final sampleOrders = <String, Order>{
   'move': Move(
     unitId: 'u-jeep-7',
@@ -53,7 +53,6 @@ final sampleOrders = <String, Order>{
   'recall': const Recall(unitId: 'u-tank-3'),
   'deploy': const Deploy(unitId: 'u-tank-3'),
   'buy_node': const BuyNode(unitId: 'u-tank-3', stat: 'move_speed', step: 4),
-  'move_hq': MoveHq(to: Position.metres(5010, 220, 31)),
   'buy_unit': const BuyUnit(unitType: 'radio'),
   'buy_weapon': const BuyWeapon(weapon: 'machine_gun'),
   'buy_guild_camp': const BuyGuildCamp(),
@@ -78,7 +77,6 @@ final sampleOrders = <String, Order>{
     units: [AdmittedUnit(unitId: 's-1c9e-commander', unitType: 'commander')],
   ),
   'transfer_hq': const TransferHq(sectionId: 's-8f2a'),
-  'hq_heal': const HqHeal(targetId: 'u-4d2e'),
 };
 
 const _sender = Sender(accountId: 'a-6531d2f0b8c4', sectionId: 's-1c9e');
@@ -287,7 +285,6 @@ final sampleEvents = <String, BattleEvent>{
   ),
   'offer_accepted': const OfferAccepted(offerId: 1024),
   'offer_refused': const OfferRefused(offerId: 1025),
-  'hq_healed': const HqHealed(team: 'red', targetId: 'u-rifle-1', hp: 47.5),
   'manager_changed': const ManagerChanged(
     team: 'red',
     accountId: 'a-6531d2f0b8c4',
