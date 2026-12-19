@@ -39,6 +39,7 @@ const _ap = ApView(
 final _ownHq = UnitView(
   unitId: 'hq-team-red',
   unitType: 'hq',
+  sectionId: null,
   team: 'team-red',
   hp: 200,
   maxHp: 200,
@@ -131,6 +132,7 @@ final sampleHostMessages = <String, HostMessage>{
           price: 0,
         ),
       ],
+      storagePlaceId: 'hq-team-red',
     ),
     units: [
       _own(1),
@@ -196,6 +198,7 @@ final sampleHostMessages = <String, HostMessage>{
       UnitView(
         unitId: 'hq-team-blue',
         unitType: 'hq',
+        sectionId: null,
         team: 'team-blue',
         hp: 128,
         maxHp: 200,

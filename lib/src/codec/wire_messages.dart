@@ -441,7 +441,8 @@ void _writeSectionPrivate(FieldWriter w, SectionPrivate section) => w
   ..maybe('locked_until_us', section.lockedUntil, _writeTime)
   ..texts('stored_weapons', section.storedWeapons)
   ..items('prisoners', section.prisoners, _writeJoinedUnit)
-  ..items('offers', section.offers, _writeOffer);
+  ..items('offers', section.offers, _writeOffer)
+  ..maybe('storage_place', section.storagePlaceId, _writeOptionalText);
 
 SectionPrivate _readSectionPrivate(FieldReader r) => SectionPrivate(
   money: r.integer('money'),
@@ -450,4 +451,5 @@ SectionPrivate _readSectionPrivate(FieldReader r) => SectionPrivate(
   storedWeapons: r.texts('stored_weapons'),
   prisoners: r.items('prisoners', _readJoinedUnit),
   offers: r.items('offers', _readOffer),
+  storagePlaceId: r.maybe('storage_place', _readOptionalText),
 );

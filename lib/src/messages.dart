@@ -656,7 +656,7 @@ final class UnitView extends Equatable {
     required this.team,
     required this.hp,
     required this.maxHp,
-    this.sectionId,
+    required this.sectionId,
     this.position,
     this.movingUntil,
     this.flying = false,
@@ -929,6 +929,7 @@ final class SectionPrivate extends Equatable {
     this.storedWeapons = const [],
     this.prisoners = const [],
     this.offers = const [],
+    this.storagePlaceId,
   });
 
   /// Its money, in whole w€.
@@ -949,6 +950,11 @@ final class SectionPrivate extends Equatable {
   /// The prisoner offers it posted or received, still open.
   final List<OfferPosted> offers;
 
+  /// The unit where it stores, deploys and receives its units, its
+  /// storage place: its guild's camp, else its team's HQ (HQ-03, HQ-27,
+  /// HQ-46); null when it has none on the field.
+  final String? storagePlaceId;
+
   @override
   List<Object?> get props => [
     money,
@@ -957,5 +963,6 @@ final class SectionPrivate extends Equatable {
     storedWeapons,
     prisoners,
     offers,
+    storagePlaceId,
   ];
 }
