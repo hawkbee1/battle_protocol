@@ -673,6 +673,9 @@ final class UnitView extends Equatable {
   /// Its section; null for a unit its team owns, the HQ (decision 265).
   final String? sectionId;
 
+  /// Whether its team owns it rather than a section: the HQ (decision 265).
+  bool get isTeamOwned => sectionId == null;
+
   /// Its team: a unit seen shows whether it is a friend (Q-MAP-27,
   /// assumed).
   final String team;

@@ -32,6 +32,16 @@ void main() {
       ]);
     });
 
+    test("decision 265 a unit of no section is its team's: the HQ", () {
+      final hqs = [
+        for (final unit in view.units)
+          if (unit.isTeamOwned) unit.unitType,
+      ];
+
+      expect(hqs, equals(['hq', 'hq']));
+      expect(view.units.first.isTeamOwned, isFalse);
+    });
+
     test('MAP-29 decision 21 a unit of another section, allied or not, '
         'carries no private state', () {
       final units = jsonOf(view)['units']! as List<Object?>;
