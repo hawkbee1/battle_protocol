@@ -212,6 +212,12 @@
           12.5
         ],
         "moving_until_us": 28803000000,
+        "moving_from": [
+          5000.0,
+          48480.0,
+          12.25
+        ],
+        "moving_since_us": 14403000000,
         "flying": false
       }
     ],
@@ -313,7 +319,13 @@
           48520.0,
           12.5
         ],
-        "moving_until_us": 32404000000
+        "moving_until_us": 32404000000,
+        "moving_from": [
+          5000.0,
+          48500.0,
+          12.5
+        ],
+        "moving_since_us": 18004000000
       }
     ],
     "appeared": [

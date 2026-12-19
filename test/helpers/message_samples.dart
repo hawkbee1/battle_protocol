@@ -204,6 +204,8 @@ final sampleHostMessages = <String, HostMessage>{
         maxHp: 200,
         position: Position.metres(5000, 48500, 12.5),
         movingUntil: const Duration(hours: 8, seconds: 3),
+        movingFrom: Position.metres(5000, 48480, 12.25),
+        movingSince: const Duration(hours: 4, seconds: 3),
       ),
     ],
     relics: [
@@ -246,6 +248,8 @@ final sampleHostMessages = <String, HostMessage>{
         'hq-team-blue',
         Position.metres(5000, 48520, 12.5),
         movingUntil: const Duration(hours: 9, seconds: 4),
+        movingFrom: Position.metres(5000, 48500, 12.5),
+        movingSince: const Duration(hours: 5, seconds: 4),
       ),
     ],
     appeared: [

@@ -659,6 +659,8 @@ final class UnitView extends Equatable {
     required this.sectionId,
     this.position,
     this.movingUntil,
+    this.movingFrom,
+    this.movingSince,
     this.flying = false,
     this.weapon,
     this.private,
@@ -694,6 +696,13 @@ final class UnitView extends Equatable {
   /// shows it getting there at that time (decision 236).
   final Duration? movingUntil;
 
+  /// Where its move started, while it moves: a section that first sees it
+  /// during its move shows it on its way from there (decision 236).
+  final Position? movingFrom;
+
+  /// The battle time its move started, while it moves.
+  final Duration? movingSince;
+
   /// Whether it flies.
   final bool flying;
 
@@ -713,6 +722,8 @@ final class UnitView extends Equatable {
     maxHp,
     position,
     movingUntil,
+    movingFrom,
+    movingSince,
     flying,
     weapon,
     private,
@@ -721,12 +732,19 @@ final class UnitView extends Equatable {
 
 /// {@template unit_position}
 /// Where the unit [unitId] moved to (stack decision 3, decision 236),
-/// quantised to the centimetre as [Position] is, and the battle time
-/// [movingUntil] it gets there while it moves.
+/// quantised to the centimetre as [Position] is, and, while it moves, the
+/// battle time [movingUntil] it gets there, where its move started,
+/// [movingFrom], and when, [movingSince].
 /// {@endtemplate}
 final class UnitPosition extends Equatable {
   /// {@macro unit_position}
-  const new(this.unitId, this.position, {this.movingUntil});
+  const new(
+    this.unitId,
+    this.position, {
+    this.movingUntil,
+    this.movingFrom,
+    this.movingSince,
+  });
 
   /// The unit.
   final String unitId;
@@ -737,8 +755,20 @@ final class UnitPosition extends Equatable {
   /// The battle time its move ends; null when it is there already.
   final Duration? movingUntil;
 
+  /// Where its move started; null when it is there already.
+  final Position? movingFrom;
+
+  /// The battle time its move started; null when it is there already.
+  final Duration? movingSince;
+
   @override
-  List<Object?> get props => [unitId, position, movingUntil];
+  List<Object?> get props => [
+    unitId,
+    position,
+    movingUntil,
+    movingFrom,
+    movingSince,
+  ];
 }
 
 /// {@template burst}

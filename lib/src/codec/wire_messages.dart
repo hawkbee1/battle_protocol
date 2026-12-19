@@ -311,6 +311,8 @@ void _writeUnitView(FieldWriter w, UnitView unit) => w
   ..number('max_hp', unit.maxHp)
   ..maybe('position', unit.position, (w, k, v) => w.position(k, v))
   ..maybe('moving_until_us', unit.movingUntil, _writeTime)
+  ..maybe('moving_from', unit.movingFrom, (w, k, v) => w.position(k, v))
+  ..maybe('moving_since_us', unit.movingSince, _writeTime)
   ..flag('flying', value: unit.flying)
   ..maybe('weapon', unit.weapon, _writeOptionalText)
   ..maybe(
@@ -328,6 +330,8 @@ UnitView _readUnitView(FieldReader r) => UnitView(
   maxHp: r.number('max_hp'),
   position: r.maybe('position', (r, k) => r.position(k)),
   movingUntil: r.maybe('moving_until_us', _readTime),
+  movingFrom: r.maybe('moving_from', (r, k) => r.position(k)),
+  movingSince: r.maybe('moving_since_us', _readTime),
   flying: r.flag('flying'),
   weapon: r.maybe('weapon', _readOptionalText),
   private: r.maybe('private', (r, k) => r.item(k, _readUnitPrivate)),
@@ -336,12 +340,16 @@ UnitView _readUnitView(FieldReader r) => UnitView(
 void _writeUnitPosition(FieldWriter w, UnitPosition moved) => w
   ..text('unit', moved.unitId)
   ..position('at', moved.position)
-  ..maybe('moving_until_us', moved.movingUntil, _writeTime);
+  ..maybe('moving_until_us', moved.movingUntil, _writeTime)
+  ..maybe('moving_from', moved.movingFrom, (w, k, v) => w.position(k, v))
+  ..maybe('moving_since_us', moved.movingSince, _writeTime);
 
 UnitPosition _readUnitPosition(FieldReader r) => UnitPosition(
   r.text('unit'),
   r.position('at'),
   movingUntil: r.maybe('moving_until_us', _readTime),
+  movingFrom: r.maybe('moving_from', (r, k) => r.position(k)),
+  movingSince: r.maybe('moving_since_us', _readTime),
 );
 
 void _writeBurst(FieldWriter w, Burst burst) => w

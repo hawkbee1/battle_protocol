@@ -76,12 +76,14 @@ void main() {
       });
 
       test('decision 237 an enemy HQ carries no private state, and its '
-          'move end (decision 236)', () {
+          'move, its start and its end (decision 236)', () {
         final hq = hqOf(viaBinary(view) as SectionView, 'team-blue');
 
         expect(hq.sectionId, isNull);
         expect(hq.private, isNull);
         expect(hq.movingUntil, equals(const Duration(hours: 8, seconds: 3)));
+        expect(hq.movingFrom, equals(Position.metres(5000, 48480, 12.25)));
+        expect(hq.movingSince, equals(const Duration(hours: 4, seconds: 3)));
       });
 
       test('a team-owned unit leaves out its section in JSON', () {
